@@ -1,1 +1,1526 @@
-# z1995210.github.io
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 名古屋・高山・白川鄉 雙人冬旅</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoSnow: {
+              50: '#f1f5f9',
+              100: '#e2e8f0',
+              200: '#cbd5e1',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+            hinoki: {
+              50: '#fdfaf3',
+              100: '#f7efe0',
+              200: '#ebd8b7',
+              400: '#d6ba84',
+              500: '#c8a96e',
+              600: '#ab8a4f',
+              700: '#8a6d3b',
+            },
+            snowWhite: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fafaf8;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+    .glass-header {
+      background: rgba(30, 41, 59, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .winter-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="glass-header text-white sticky top-0 z-40 shadow-md border-b border-hinoki-500/30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-hinoki-500/20 border border-hinoki-400/40 flex items-center justify-center shrink-0 text-hinoki-400">
+          <i class="fa-regular fa-snowflake text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif font-bold text-base sm:text-lg tracking-wide truncate text-white">
+            名古屋・高山・白川鄉
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-indigoSnow-200">
+            <span>2027/01/10–01/15</span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1 text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              本機已儲存
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="openSyncModal()" class="shrink-0 flex items-center gap-1.5 bg-hinoki-500 hover:bg-hinoki-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+        <i class="fa-solid fa-arrows-rotate"></i>
+        <span>同步給旅伴</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Incoming Sync Banner (Hidden by default, shown when #sync=... is detected) -->
+  <div id="syncBanner" class="hidden max-w-3xl w-full mx-auto px-4 pt-4">
+    <div class="bg-hinoki-50 border-2 border-hinoki-500 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-hinoki-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-sm text-indigoSnow-900">收到旅伴分享的最新進度</div>
+          <div class="text-xs text-slate-600 mt-0.5">是否要匯入並更新目前的行程、筆記、預算與清單？</div>
+        </div>
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button onclick="dismissIncomingSync()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">略過</button>
+        <button onclick="applyIncomingSync()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold bg-indigoSnow-800 text-white hover:bg-indigoSnow-900 shadow-sm">確認匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-28">
+    <!-- Dynamic Tab Content Rendered Here -->
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
+  <nav class="glass-nav fixed bottom-0 left-0 right-0 z-40 border-t border-indigoSnow-100 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-safe">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 pt-1.5">
+      <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-compass text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">總覽</span>
+      </button>
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-regular fa-calendar-days text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">行程</span>
+      </button>
+      <button onclick="switchTab('food')" data-tab="food" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-utensils text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">美食</span>
+      </button>
+      <button onclick="switchTab('shopping')" data-tab="shopping" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-bag-shopping text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">購物</span>
+      </button>
+      <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-wallet text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">預算清單</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Modal Overlay -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-indigoSnow-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalContent" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] overflow-y-auto p-5">
+      <!-- Modal Body Injected Here -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastMsg" class="bg-indigoSnow-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-hinoki-500/40 flex items-center gap-2 whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT TRIP DATA
+    // =========================================================================
+    const STORAGE_KEY = 'nagoya_trip_2027_standalone_v1';
+
+    const DEFAULT_STATE = {
+      itinerary: {
+        day1: [
+          { id: 'd1-1', time: '18:50', title: '抵達中部國際機場 (NGO)', status: 'booked', note: '已預訂去程航班，準時抵達第一航廈', done: false },
+          { id: 'd1-2', time: '18:50–20:00', title: '入境審查、領取行李', status: 'normal', note: '提前準備 Visit Japan Web QR Code', done: false },
+          { id: 'd1-3', time: '20:00–20:45', title: '機場晚餐', status: 'normal', note: '第一航廈 4F 藍天城有多家名古屋美食', done: false },
+          { id: 'd1-4', time: '21:00', title: '搭乘飯店免費接駁車', status: 'transit', note: '前往東橫 INN 中部國際機場', done: false },
+          { id: 'd1-5', time: '21:15', title: '東橫 INN 中部國際機場 入住', status: 'booked', note: '已預訂住宿一晚', done: false },
+          { id: 'd1-6', time: '22:00', title: '便利商店採買、休息', status: 'normal', note: '買好隔天車上水與零食，早點休息', done: false },
+        ],
+        day2: [
+          { id: 'd2-1', time: '07:30', title: '飯店早餐', status: 'normal', note: '東橫 INN 早餐', done: false },
+          { id: 'd2-2', time: '09:00', title: '搭乘名鐵前往名古屋站', status: 'transit', note: '可刷 IC 卡（μ-SKY 約 28 分 / 特急約 35 分）', done: false },
+          { id: 'd2-3', time: '10:00', title: '領取 JR 飛驒高山三日券、寄放行李', status: 'booked', note: '三日券使用期間 1/11–1/13，一併領取去回程指定席票', done: false },
+          { id: 'd2-4', time: '10:30–11:45', title: 'JR 高島屋、Hands 購物', status: 'normal', note: 'Hands 位在 JR 高島屋 5-11F，可看 ASHIMARU 鞋墊', done: false },
+          { id: 'd2-5', time: '11:45–12:45', title: '味噌豬排午餐', status: 'normal', note: '推薦矢場とん（名鐵百貨或 ESCA 地下街）', done: false },
+          { id: 'd2-6', time: '13:38–16:24', title: '搭乘 JR 特急飛驒 83 號往高山', status: 'booked', note: '已預訂普通禁菸指定席｜2 號車 10A、10B', done: false },
+          { id: 'd2-7', time: '16:30', title: '濃飛巴士中心確認合掌村換票方式', status: 'pending', note: '高山站旁，確認隔天非預約自由席兌換與排隊動線', done: false },
+          { id: 'd2-8', time: '17:00', title: 'RESIDENCE HOTEL 高山站前 入住', status: 'booked', note: '已預訂兩晚（1/11–1/12）', done: false },
+          { id: 'd2-9', time: '18:00', title: '飛驒牛燒肉晚餐', status: 'pending', note: '推薦味藏天國或丸明（建議提前預約或早點抽號碼牌）', done: false },
+        ],
+        day3: [
+          { id: 'd3-1', time: '07:45', title: '濃飛巴士中心排隊', status: 'transit', note: '雪季人潮多，建議提早 30–40 分鐘至 4 號月台排隊', done: false },
+          { id: 'd3-2', time: '08:50–09:40', title: '搭乘非預約制巴士前往白川鄉', status: 'transit', note: '持三日券兌換之非預約自由席車票上車', done: false },
+          { id: 'd3-3', time: '10:00', title: '荻町城跡展望台', status: 'normal', note: '可於和田家前搭接駁小巴（單程 ¥300）上山拍全景', done: false },
+          { id: 'd3-4', time: '11:00', title: '和田家參觀', status: 'normal', note: '合掌村最具代表性的國家重要文化財', done: false },
+          { id: 'd3-5', time: '12:00', title: '合掌村午餐', status: 'normal', note: '推薦手打蕎麥麵、朴葉味噌或鄉土料理', done: false },
+          { id: 'd3-6', time: '13:00', title: '明善寺、合掌村街道散步', status: 'normal', note: '雪地濕滑請穿防水防滑鞋，可找景觀咖啡廳小憩', done: false },
+          { id: 'd3-7', time: '14:00', title: '相逢橋、伴手禮', status: 'normal', note: '經典吊橋拍照，預留時間走回巴士站', done: false },
+          { id: 'd3-8', time: '15:15–16:05', title: '搭乘非預約制巴士返回高山', status: 'transit', note: '建議 14:30 前回到巴士站排隊', done: false },
+          { id: 'd3-9', time: '17:00', title: '高山市區散步', status: 'normal', note: '逛逛車站周邊或超市採買水果宵夜', done: false },
+          { id: 'd3-10', time: '18:30', title: '晚餐', status: 'normal', note: '高山特色料理或居酒屋', done: false },
+          { id: 'd3-11', time: '20:00', title: '飯店洗衣、休息', status: 'normal', note: '整理行李準備隔天回名古屋', done: false },
+        ],
+        day4: [
+          { id: 'd4-1', time: '08:00', title: '早餐、退房、寄放行李', status: 'normal', note: '行李先寄放於 RESIDENCE HOTEL 櫃檯', done: false },
+          { id: 'd4-2', time: '08:30', title: '宮川朝市', status: 'normal', note: '逛在地農產、布丁、飛驒牛串燒與烤仙貝', done: false },
+          { id: 'd4-3', time: '09:30', title: '三町古街', status: 'normal', note: '上三之町木造古街，清酒釀造廠與小物店', done: false },
+          { id: 'd4-4', time: '10:30', title: '飛驒牛握壽司', status: 'normal', note: '必吃「飛驒こって牛」仙貝盛裝握壽司', done: false },
+          { id: 'd4-5', time: '11:00', title: '中橋、高山陣屋', status: 'normal', note: '紅色中橋雪景＋江戶時代官府遺跡', done: false },
+          { id: 'd4-6', time: '12:30', title: '高山拉麵午餐', status: 'normal', note: '推薦「麵屋しらかわ」醬油拉麵', done: false },
+          { id: 'd4-7', time: '13:30', title: '咖啡、伴手禮、自由逛街', status: 'normal', note: '最後採買高山味噌、飛驒娃娃伴手禮', done: false },
+          { id: 'd4-8', time: '14:45', title: '返回飯店領取行李、前往高山站', status: 'normal', note: '預留時間步行至月台候車', done: false },
+          { id: 'd4-9', time: '15:34–18:06', title: '搭乘 JR 特急飛驒 16 號返回名古屋', status: 'booked', note: '已預訂普通禁菸指定席｜6 號車 10A、10B', done: false },
+          { id: 'd4-10', time: '18:30', title: 'Hotel Vista Nagoya Nishiki 威斯特酒店入住', status: 'booked', note: '已預訂兩晚（1/13–1/14）；久屋大通站步行 2 分、榮站步行 5 分', done: false },
+          { id: 'd4-11', time: '19:00', title: '榮商圈晚餐', status: 'normal', note: '推薦世界的山將雞翅或山本屋本店味噌烏龍麵', done: false },
+          { id: 'd4-12', time: '20:30', title: '綠洲 21 & 中部電力 MIRAI TOWER 夜景', status: 'normal', note: '飯店步行即達，冬季點燈必拍', done: false },
+        ],
+        day5: [
+          { id: 'd5-1', time: '08:30', title: '前往名鐵巴士中心（或綠洲 21 乘車處）', status: 'transit', note: '依當日方便選擇名鐵巴士中心 4F 或飯店旁的綠洲 21', done: false },
+          { id: 'd5-2', time: '09:00', title: '搭乘直達巴士往三井 OUTLET PARK 爵士之夢長島', status: 'transit', note: '車程約 50–55 分鐘，單程 ¥1,500 可刷 IC 卡', done: false },
+          { id: 'd5-3', time: '10:00–12:00', title: '運動品牌與鞋類採買', status: 'normal', note: '先衝 Onitsuka Tiger、ASICS、NB、Nike、Adidas', done: false },
+          { id: 'd5-4', time: '12:00–13:00', title: 'Outlet 午餐', status: 'normal', note: '美食街可吃到名古屋名物（矢場豬排、雞三和等）', done: false },
+          { id: 'd5-5', time: '13:00–17:30', title: '精品、戶外與服飾購物', status: 'normal', note: 'The North Face、COACH、BEAMS、Polo Ralph Lauren', done: false },
+          { id: 'd5-6', time: '17:30–18:30', title: 'Outlet 晚餐', status: 'normal', note: '吃飽再搭車回市區避開尖峰', done: false },
+          { id: 'd5-7', time: '18:30', title: '搭乘巴士返回名古屋', status: 'transit', note: '依現場時刻表搭直達車返回榮或名古屋站', done: false },
+          { id: 'd5-8', time: '20:00', title: '榮商圈、唐吉訶德採買', status: 'normal', note: '補齊藥妝、零食伴手禮，帶護照享免稅', done: false },
+        ],
+        day6: [
+          { id: 'd6-1', time: '08:45', title: '退房、寄放行李於飯店', status: 'normal', note: '確認房間無遺留物品', done: false },
+          { id: 'd6-2', time: '09:00–11:30', title: '名古屋城、本丸御殿', status: 'normal', note: '必看金碧輝煌的本丸御殿，憑地鐵一日券可折抵門票', done: false },
+          { id: 'd6-3', time: '11:30–12:30', title: '鰻魚飯三吃午餐', status: 'normal', note: '推薦あつた蓬萊軒（松坂屋南館 10F）', done: false },
+          { id: 'd6-4', time: '13:00–15:00', title: '大須觀音、大須商店街', status: 'normal', note: '參拜大須觀音、逛古著、炸雞與鯛魚燒', done: false },
+          { id: 'd6-5', time: '15:00–15:30', title: '榮商圈最後採買', status: 'normal', note: '確認伴手禮與藥妝是否買齊', done: false },
+          { id: 'd6-6', time: '15:30–16:00', title: '回飯店領取行李', status: 'normal', note: '整理隨身與托運行李', done: false },
+          { id: 'd6-7', time: '16:00–17:30', title: '前往中部國際機場', status: 'transit', note: '從名古屋站搭名鐵 μ-SKY 或特急前往機場', done: false },
+          { id: 'd6-8', time: '18:00', title: '辦理登機及行李托運', status: 'booked', note: '起飛前 3 小時抵達最安心', done: false },
+          { id: 'd6-9', time: '18:30–20:00', title: '機場免稅店、晚餐', status: 'normal', note: '最後採購蝦餅（えびせんべいの里）與白色戀人', done: false },
+          { id: 'd6-10', time: '21:00', title: '飛機起飛，返回台灣', status: 'booked', note: '平安返家，結束完美冬旅！', done: false },
+        ],
+      },
+
+      foods: [
+        // 名古屋
+        { id: 'f1', region: '名古屋', name: '矢場味噌豬排（矢場とん）', price: '¥1,500–¥2,500', recommend: '鐵板味噌豬排、雙拼豬排', booking: '現場排隊（名鐵百貨 / 榮店 / ESCA）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=矢場とん+名古屋', note: '', visited: false },
+        { id: 'f2', region: '名古屋', name: 'あつた蓬萊軒 鰻魚飯三吃', price: '¥4,600–¥6,000', recommend: 'ひつまぶし（經典鰻魚飯三吃）', booking: '松坂屋南館 10F 現場抽號碼牌，建議 10:30 前先去排', mapUrl: 'https://www.google.com/maps/search/?api=1&query=あつた蓬莱軒+松坂屋店', note: '', visited: false },
+        { id: 'f3', region: '名古屋', name: '世界的山將（世界の山ちゃん）', price: '¥1,500–¥3,000', recommend: '夢幻手羽先（胡椒辣雞翅）、味噌串炸', booking: '榮商圈分店多，可網路預約或現場候位', mapUrl: 'https://www.google.com/maps/search/?api=1&query=世界の山ちゃん+名古屋+栄', note: '', visited: false },
+        { id: 'f4', region: '名古屋', name: '山本屋本店 味噌烏龍麵', price: '¥1,500–¥2,500', recommend: '親子味噌煮込みうどん（加蛋與雞肉）', booking: '現場候位，麵條偏硬有嚼勁是特色', mapUrl: 'https://www.google.com/maps/search/?api=1&query=山本屋本店+名古屋', note: '', visited: false },
+        { id: 'f5', region: '名古屋', name: "Komeda's Coffee 客美多咖啡", price: '¥600–¥1,200', recommend: '11:00 前點飲料送烤吐司＋紅豆泥、冰與火丹麥', booking: '免預約，適合當某天早餐', mapUrl: 'https://www.google.com/maps/search/?api=1&query=コメダ珈琲店+名古屋+栄', note: '', visited: false },
+        // 高山
+        { id: 'f6', region: '高山', name: '味藏天國 飛驒牛燒肉', price: '¥4,000–¥7,000', recommend: '味藏盛合拼盤、A5 飛驒牛肋眼', booking: 'JA 飛驒直營超熱門，強烈建議提前預約或 16:30 抽號碼牌', mapUrl: 'https://www.google.com/maps/search/?api=1&query=味蔵天国+高山', note: '', visited: false },
+        { id: 'f7', region: '高山', name: '丸明 飛驒牛燒肉（飛騨高山店）', price: '¥3,500–¥6,500', recommend: 'A5 飛驒牛大皿拼盤、壽喜燒', booking: '肉舖直營 CP 值高，可現場候位或電話預約', mapUrl: 'https://www.google.com/maps/search/?api=1&query=丸明+飛騨高山店', note: '', visited: false },
+        { id: 'f8', region: '高山', name: '飛驒こって牛 飛驒牛握壽司', price: '¥800–¥1,200', recommend: 'C 餐三貫組合（竹炭鹽、生薑醬油、軍艦）', booking: '免預約，三町古街排隊美食', mapUrl: 'https://www.google.com/maps/search/?api=1&query=飛騨こって牛+高山', note: '', visited: false },
+        { id: 'f9', region: '高山', name: '麵屋しらかわ 高山拉麵', price: '¥900–¥1,300', recommend: '中華そば（醬油拉麵＋溏心蛋）', booking: '免預約，人氣排隊名店，湯頭微帶黑胡椒香', mapUrl: 'https://www.google.com/maps/search/?api=1&query=麺屋しらかわ+高山', note: '', visited: false },
+        // 白川鄉
+        { id: 'f10', region: '白川鄉', name: '白川鄉 手打蕎麥麵（そば脇本 / 乃むら）', price: '¥1,000–¥1,800', recommend: '熱天婦羅蕎麥麵、山菜蕎麥麵', booking: '免預約，建議 11:30 前入店避開團體客', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+そば', note: '', visited: false },
+        { id: 'f11', region: '白川鄉', name: '朴葉味噌料理（いろり / 飛驒牛定食）', price: '¥1,800–¥3,200', recommend: '飛驒牛朴葉味噌燒定食', booking: '免預約，白川鄉冬季必吃暖胃鄉土料理', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+いろり', note: '', visited: false },
+        { id: 'f12', region: '白川鄉', name: '合掌村 鄉土料理（白水園 / 忠兵衛）', price: '¥1,500–¥2,500', recommend: '山菜定食、烤岩魚、五平餅', booking: '現場候位，部分店家冬季公休請先看營業狀態', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+郷土料理', note: '', visited: false },
+        { id: 'f13', region: '白川鄉', name: '白川鄉 景觀咖啡廳（落人 / 文化喫茶鄉愁）', price: '¥700–¥1,300', recommend: '圍爐裡紅豆湯、手沖咖啡、布丁', booking: '免預約，看雪景喝熱飲超療癒', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+落人+カフェ', note: '', visited: false },
+      ],
+
+      shopping: [
+        { id: 's1', name: 'Onitsuka Tiger 鬼塚虎', area: '長島 Outlet / 榮商圈', note: 'Mexico 66 經典款、日本製 NIPPON MADE', bought: false },
+        { id: 's2', name: 'ASICS', area: '長島 Outlet', note: '慢跑鞋、Kayano / Nimbus 系列', bought: false },
+        { id: 's3', name: 'New Balance', area: '長島 Outlet', note: '996 / 2002R / 美製系列挖寶', bought: false },
+        { id: 's4', name: 'Nike', area: '長島 Outlet', note: '運動鞋與冬季機能服飾', bought: false },
+        { id: 's5', name: 'Adidas', area: '長島 Outlet', note: 'Samba / Gazelle 或運動套裝', bought: false },
+        { id: 's6', name: 'The North Face', area: '長島 Outlet', note: '日本紫標或防風羽絨外套', bought: false },
+        { id: 's7', name: 'Montbell', area: '榮商圈 / 名古屋站', note: '輕量羽絨衣、折疊傘、保暖配件（日本價差大）', bought: false },
+        { id: 's8', name: 'COACH', area: '長島 Outlet', note: '皮夾、斜背包，現場常有額外折扣', bought: false },
+        { id: 's9', name: 'BEAMS', area: '長島 Outlet / 榮商圈', note: '日系穿搭單品與外套', bought: false },
+        { id: 's10', name: 'Polo Ralph Lauren', area: '長島 Outlet', note: '針織毛衣、襯衫、老帽', bought: false },
+        { id: 's11', name: 'Hands ASHIMARU 鞋墊', area: 'JR 高島屋 Hands', note: 'DAY 2 在名古屋站 JR 高島屋 5-11F 尋找', bought: false },
+        { id: 's12', name: '日本藥妝', area: '榮商圈 / 唐吉訶德', note: '合利他命、EVE、休足時間、護唇膏（記得免稅）', bought: false },
+        { id: 's13', name: '日本零食及伴手禮', area: '機場免稅店 / 高山', note: '坂角總本舖蝦餅、えびせんべいの里、高山味噌', bought: false },
+      ],
+
+      budget: {
+        rate: 0.215,
+        categories: [
+          { id: 'b1', name: '機票（兩人）', amountJpy: 0 },
+          { id: 'b2', name: '五晚住宿（兩人）', amountJpy: 0 },
+          { id: 'b3', name: '飛驒高山三日券', amountJpy: 24740 },
+          { id: 'b4', name: '機場及市區交通', amountJpy: 6000 },
+          { id: 'b5', name: 'Outlet 來回巴士', amountJpy: 5800 },
+          { id: 'b6', name: '六天餐飲', amountJpy: 36000 },
+          { id: 'b7', name: '門票及雜費', amountJpy: 5000 },
+          { id: 'b8', name: '購物預算', amountJpy: 0 },
+        ],
+        expenses: [],
+      },
+
+      checklist: [
+        { id: 'c1', text: '來回機票', done: true },
+        { id: 'c2', text: '三間飯店住宿', done: true },
+        { id: 'c3', text: '飛驒高山三日券（1/11–1/13）', done: true },
+        { id: 'c4', text: '去程 JR 指定席（飛驒 83 號 2車 10A/10B）', done: true },
+        { id: 'c5', text: '回程 JR 指定席（飛驒 16 號 6車 10A/10B）', done: true },
+        { id: 'c6', text: '確認合掌村巴士兌換方式', done: false },
+        { id: 'c7', text: '確認 Outlet 巴士時刻表', done: false },
+        { id: 'c8', text: '預約飛驒牛餐廳（味藏天國 / 丸明）', done: false },
+        { id: 'c9', text: '填寫 Visit Japan Web', done: false },
+        { id: 'c10', text: '購買日本 eSIM', done: false },
+        { id: 'c11', text: '海外回饋信用卡', done: false },
+        { id: 'c12', text: '日圓現金', done: false },
+        { id: 'c13', text: '護照（確認效期 6 個月以上）', done: false },
+        { id: 'c14', text: '防水防滑鞋（合掌村雪地必備）', done: false },
+        { id: 'c15', text: '發熱衣及羽絨外套', done: false },
+        { id: 'c16', text: '手套、圍巾、毛帽', done: false },
+        { id: 'c17', text: '行動電源及充電線', done: false },
+        { id: 'c18', text: '確認行李重量與件數', done: false },
+      ],
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (Pure localStorage, Zero External Server)
+    // =========================================================================
+    let appState = loadLocalState();
+    let currentTab = 'overview';
+    let currentDay = 'day1';
+    let foodFilter = '全部';
+    let budgetSubTab = 'budget';
+    let pendingSyncState = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.itinerary && parsed.foods && parsed.shopping && parsed.budget && parsed.checklist) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load failed, using default state.', e);
+      }
+      return deepClone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('本機儲存空間不足', 'fa-circle-exclamation text-amber-400');
+      }
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 3. SERVER-LESS COMPANION SYNC (URL Hash UTF-8 Base64 + JSON)
+    // =========================================================================
+    function encodeStateToBase64(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeStateFromBase64(str) {
+      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    function checkIncomingSyncHash() {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#sync=')) {
+          const encoded = hash.slice(6);
+          if (encoded) {
+            const decoded = decodeStateFromBase64(encoded);
+            if (decoded && decoded.itinerary && decoded.budget && decoded.checklist) {
+              pendingSyncState = decoded;
+              document.getElementById('syncBanner').classList.remove('hidden');
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Invalid sync hash:', e);
+        showToast('分享連結格式有誤，無法解析', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function applyIncomingSync() {
+      if (!pendingSyncState) return;
+      appState = pendingSyncState;
+      pendingSyncState = null;
+      document.getElementById('syncBanner').classList.add('hidden');
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {
+        window.location.hash = '';
+      }
+      saveState();
+      showToast('已成功匯入旅伴的最新進度！', 'fa-check-circle text-emerald-400');
+    }
+
+    function dismissIncomingSync() {
+      pendingSyncState = null;
+      document.getElementById('syncBanner').classList.add('hidden');
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {
+        window.location.hash = '';
+      }
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function openSyncModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif font-bold text-lg text-indigoSnow-900 flex items-center gap-2">
+            <i class="fa-solid fa-arrows-rotate text-hinoki-500"></i> 同步進度給旅伴
+          </h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+          本網站採純本機離線運作，您與旅伴皆可隨時修改行程、記帳與清單。改完後點擊下方按鈕傳到 LINE，對方點開即可一鍵同步最新內容！
+        </p>
+
+        <!-- Method 1: URL Hash Sync -->
+        <div class="bg-hinoki-50 border border-hinoki-200 rounded-2xl p-3.5 mb-3">
+          <div class="text-xs font-bold text-indigoSnow-900 mb-1">
+            <span class="inline-block px-1.5 py-0.5 rounded bg-hinoki-500 text-white text-[10px] mr-1">推薦</span>
+            方式一：一鍵產生最新進度連結
+          </div>
+          <p class="text-[11px] text-slate-600 mb-2.5">將您目前的所有修改打包成專屬網址，直接貼到 LINE 給旅伴即可匯入。</p>
+          <button onclick="copySyncUrl()" class="w-full py-2.5 bg-indigoSnow-800 hover:bg-indigoSnow-900 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-link"></i> 一鍵產生並複製最新進度連結
+          </button>
+        </div>
+
+        <!-- Method 2: JSON Backup / Import -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-4">
+          <div class="text-xs font-bold text-indigoSnow-900 mb-1">方式二：匯出／匯入同步碼（JSON）</div>
+          <p class="text-[11px] text-slate-500 mb-2">若連結過長被截斷，可改用純文字同步碼傳送。</p>
+          <div class="flex gap-2 mb-2">
+            <button onclick="copySyncJson()" class="flex-1 py-2 bg-white border border-slate-300 text-indigoSnow-800 rounded-xl text-xs font-medium hover:bg-slate-100">
+              <i class="fa-regular fa-copy mr-1"></i>複製同步碼
+            </button>
+          </div>
+          <textarea id="importJsonInput" rows="2" placeholder="或將旅伴傳來的 JSON 同步碼貼在這裡..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono mb-2 focus:outline-none focus:border-hinoki-500"></textarea>
+          <button onclick="importSyncJson()" class="w-full py-2 bg-hinoki-500 hover:bg-hinoki-600 text-white rounded-xl text-xs font-semibold">
+            貼上並匯入同步碼
+          </button>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">想恢復成原始預設行程？</span>
+          <button onclick="openResetConfirmModal()" class="text-xs font-medium text-rose-500 hover:text-rose-600 px-2.5 py-1 rounded-lg hover:bg-rose-50">
+            <i class="fa-solid fa-rotate-left mr-1"></i>重置為預設資料
+          </button>
+        </div>
+      `);
+    }
+
+    function copySyncUrl() {
+      try {
+        const encoded = encodeStateToBase64(appState);
+        const baseUrl = window.location.href.split('#')[0];
+        const fullUrl = `${baseUrl}#sync=${encoded}`;
+        if (copyTextToClipboard(fullUrl)) {
+          showToast('已複製最新進度連結！直接貼到 LINE 給旅伴', 'fa-check-circle text-emerald-400');
+          closeModal();
+        } else {
+          showToast('複製失敗，請改用方式二複製同步碼', 'fa-circle-exclamation text-amber-400');
+        }
+      } catch (e) {
+        showToast('產生連結失敗', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function copySyncJson() {
+      const json = JSON.stringify(appState);
+      if (copyTextToClipboard(json)) {
+        showToast('已複製 JSON 同步碼！', 'fa-check-circle text-emerald-400');
+      } else {
+        showToast('複製失敗', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function importSyncJson() {
+      const raw = (document.getElementById('importJsonInput').value || '').trim();
+      if (!raw) return showToast('請先貼上同步碼', 'fa-circle-exclamation text-amber-400');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.itinerary || !parsed.budget || !parsed.checklist) {
+          throw new Error('Invalid structure');
+        }
+        appState = parsed;
+        closeModal();
+        saveState();
+        showToast('已成功匯入同步碼！', 'fa-check-circle text-emerald-400');
+      } catch (e) {
+        showToast('同步碼格式不正確，請確認是否完整複製', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function openResetConfirmModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-rose-600 mb-2">確定要重置為預設資料嗎？</h3>
+        <p class="text-xs text-slate-600 mb-5 leading-relaxed">這會清除您目前在本機上所有的修改、新增的行程與記帳紀錄，恢復成最初的 6 天 5 夜預設內容。</p>
+        <div class="flex gap-2">
+          <button onclick="openSyncModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+          <button onclick="confirmResetState()" class="flex-1 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-semibold">確定重置</button>
+        </div>
+      `);
+    }
+
+    function confirmResetState() {
+      appState = deepClone(DEFAULT_STATE);
+      closeModal();
+      saveState();
+      showToast('已重置為預設資料', 'fa-rotate-left text-hinoki-400');
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (Modal & Toast)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, iconClass = 'fa-check text-hinoki-400') {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMsg');
+      msgEl.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${msg}</span>`;
+      el.classList.remove('opacity-0', 'translate-y-[-8px]');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0');
+        el.classList.remove('opacity-100');
+      }, 2800);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalContent').innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-indigoSnow-900', isActive);
+        btn.classList.toggle('bg-hinoki-50', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentTab() {
+      const main = document.getElementById('appMain');
+      if (currentTab === 'overview') main.innerHTML = renderOverview();
+      else if (currentTab === 'itinerary') main.innerHTML = renderItinerary();
+      else if (currentTab === 'food') main.innerHTML = renderFood();
+      else if (currentTab === 'shopping') main.innerHTML = renderShopping();
+      else if (currentTab === 'budget') main.innerHTML = renderBudgetAndChecklist();
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 1: OVERVIEW & TRANSIT
+    // -------------------------------------------------------------------------
+    function renderOverview() {
+      return `
+        <!-- Hero Banner -->
+        <section class="winter-hero text-white rounded-3xl p-5 shadow-lg mb-5 relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-hinoki-500/20 border border-hinoki-400/40 text-hinoki-200 text-[11px] font-medium mb-2.5">
+              <i class="fa-regular fa-snowflake"></i> 2027 雙人冬季自由行 • 6天5夜
+            </div>
+            <h2 class="font-serif font-bold text-xl sm:text-2xl tracking-wide mb-1">名古屋・飛驒高山・白川鄉</h2>
+            <p class="text-xs text-indigoSnow-200 mb-4">2027/01/10 (日) – 01/15 (五)｜2 人｜不排水族館・必去合掌村＆長島 Outlet</p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                <div class="text-[10px] text-hinoki-300 mb-0.5"><i class="fa-solid fa-plane-arrival mr-1"></i>去程抵達</div>
+                <div class="font-bold text-sm">1/10 (日) 18:50</div>
+                <div class="text-[11px] text-indigoSnow-200">中部國際機場 NGO</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                <div class="text-[10px] text-hinoki-300 mb-0.5"><i class="fa-solid fa-plane-departure mr-1"></i>回程起飛</div>
+                <div class="font-bold text-sm">1/15 (五) 21:00</div>
+                <div class="text-[11px] text-indigoSnow-200">中部國際機場 NGO</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- JR Hida Digital Tickets -->
+        <section class="mb-5">
+          <h3 class="font-serif font-bold text-base text-indigoSnow-900 mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-train text-hinoki-500"></i> JR 特急飛驒號電子票卡（已預訂）
+          </h3>
+          <div class="bg-white rounded-2xl shadow-sm border border-indigoSnow-100 divide-y divide-slate-100 overflow-hidden">
+            <div class="p-3.5 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-indigoSnow-900">去程｜特急飛驒 83 號</div>
+                <div class="text-xs text-slate-500 mt-0.5">1/11 (一) 13:38 名古屋 → 16:24 高山</div>
+                <div class="text-[11px] font-mono text-hinoki-700 bg-hinoki-50 inline-block px-2 py-0.5 rounded mt-1.5 border border-hinoki-200">
+                  2 號車 10A、10B（普通禁菸指定席）
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">已預訂</span>
+            </div>
+            <div class="p-3.5 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-indigoSnow-900">回程｜特急飛驒 16 號</div>
+                <div class="text-xs text-slate-500 mt-0.5">1/13 (三) 15:34 高山 → 18:06 名古屋</div>
+                <div class="text-[11px] font-mono text-hinoki-700 bg-hinoki-50 inline-block px-2 py-0.5 rounded mt-1.5 border border-hinoki-200">
+                  6 號車 10A、10B（普通禁菸指定席）
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">已預訂</span>
+            </div>
+            <div class="p-3 bg-indigoSnow-50/70 text-xs text-indigoSnow-800 flex items-center justify-between">
+              <span><i class="fa-solid fa-ticket text-hinoki-600 mr-1.5"></i>JR 飛驒高山三日券（已購）</span>
+              <span class="font-mono font-semibold text-hinoki-700">1/11 – 1/13</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hotels -->
+        <section class="mb-5">
+          <h3 class="font-serif font-bold text-base text-indigoSnow-900 mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-hotel text-hinoki-500"></i> 住宿資訊（五晚皆已預訂）
+          </h3>
+          <div class="space-y-2.5">
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-mono font-bold text-hinoki-600">1/10（1 晚）</div>
+                <div class="font-bold text-sm text-indigoSnow-900">東橫 INN 中部國際機場</div>
+                <div class="text-xs text-slate-500 mt-0.5">機場免費接駁車直達，附免費早餐</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=東横INN+中部国際空港" target="_blank" class="shrink-0 text-xs text-hinoki-600 font-medium px-2.5 py-1.5 rounded-xl bg-hinoki-50">地圖</a>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-mono font-bold text-hinoki-600">1/11 – 1/12（2 晚）</div>
+                <div class="font-bold text-sm text-indigoSnow-900">RESIDENCE HOTEL 高山站前</div>
+                <div class="text-xs text-slate-500 mt-0.5">高山站與濃飛巴士中心旁，交通超便利</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=RESIDENCE+HOTEL+高山駅前" target="_blank" class="shrink-0 text-xs text-hinoki-600 font-medium px-2.5 py-1.5 rounded-xl bg-hinoki-50">地圖</a>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-mono font-bold text-hinoki-600">1/13 – 1/14（2 晚）</div>
+                <div class="font-bold text-sm text-indigoSnow-900">Hotel Vista Nagoya Nishiki 威斯特酒店</div>
+                <div class="text-xs text-slate-500 mt-0.5">名古屋榮商圈，近久屋大通站、綠洲 21</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Vista+Nagoya+Nishiki" target="_blank" class="shrink-0 text-xs text-hinoki-600 font-medium px-2.5 py-1.5 rounded-xl bg-hinoki-50">地圖</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nagoya City Transit Pass Quick Table -->
+        <section class="mb-4">
+          <h3 class="font-serif font-bold text-base text-indigoSnow-900 mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-train-subway text-hinoki-500"></i> 名古屋市區交通票券速查表
+          </h3>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigoSnow-100 text-xs space-y-2.5">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <div class="font-bold text-indigoSnow-900">週末環保票（ドニチエコきっぷ）</div>
+                <div class="text-[11px] text-slate-500">限週六日、國定假日、每月 8 日｜地鐵＋市巴士＋觀光巴士</div>
+              </div>
+              <span class="shrink-0 font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded">¥620</span>
+            </div>
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <div class="font-bold text-indigoSnow-900">地下鐵全線 24 小時券</div>
+                <div class="text-[11px] text-slate-500">平假日皆可用｜首次進站起 24 小時內有效（可跨日）</div>
+              </div>
+              <span class="shrink-0 font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded">¥760</span>
+            </div>
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <div class="font-bold text-indigoSnow-900">巴士・地下鐵全線一日券</div>
+                <div class="text-[11px] text-slate-500">平假日皆可用｜當日地鐵＋市巴士＋觀光巴士無限搭</div>
+              </div>
+              <span class="shrink-0 font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded">¥870</span>
+            </div>
+            <div class="text-[11px] text-slate-500 bg-indigoSnow-50 p-2.5 rounded-xl leading-relaxed">
+              <i class="fa-solid fa-circle-info text-indigoSnow-700 mr-1"></i>
+              <strong class="text-indigoSnow-900">注意：</strong>以上皆<strong class="text-rose-600">不含名鐵（往機場）、JR 與長島 Outlet 巴士</strong>。出示一日券可享名古屋城等景點門票折扣；若僅搭 2–3 趟短程地鐵，直接刷 IC 卡更划算。
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 2: DAILY ITINERARY (DAY 1 - DAY 6)
+    // -------------------------------------------------------------------------
+    const DAY_META = [
+      { key: 'day1', label: 'DAY 1', date: '1/10 (日)', sub: '抵達中部國際機場' },
+      { key: 'day2', label: 'DAY 2', date: '1/11 (一)', sub: '名古屋 → 飛驒高山' },
+      { key: 'day3', label: 'DAY 3', date: '1/12 (二)', sub: '白川鄉合掌村一日遊' },
+      { key: 'day4', label: 'DAY 4', date: '1/13 (三)', sub: '高山古街 → 名古屋' },
+      { key: 'day5', label: 'DAY 5', date: '1/14 (四)', sub: '長島 Outlet 購物日' },
+      { key: 'day6', label: 'DAY 6', date: '1/15 (五)', sub: '名古屋市區 → 返台' },
+    ];
+
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      renderCurrentTab();
+    }
+
+    function renderItinerary() {
+      const meta = DAY_META.find(d => d.key === currentDay);
+      const items = appState.itinerary[currentDay] || [];
+
+      const statusBadge = (s) => {
+        if (s === 'booked') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">已預訂</span>';
+        if (s === 'pending') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 text-amber-800 border border-amber-200">待確認/預約</span>';
+        if (s === 'transit') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-200">交通</span>';
+        return '';
+      };
+
+      let specialCard = '';
+      if (currentDay === 'day3') {
+        specialCard = `
+          <div class="winter-hero text-white rounded-2xl p-4 mb-4 shadow-md border border-hinoki-500/30">
+            <div class="flex items-center gap-2 text-hinoki-300 font-serif font-bold text-sm mb-2">
+              <i class="fa-solid fa-bus"></i> 白川鄉雪季巴士兌換＆備用班次提醒
+            </div>
+            <ul class="text-xs text-indigoSnow-100 space-y-1.5 leading-relaxed">
+              <li>• <strong class="text-white">兌換規則：</strong>JR 三日券僅適用<strong class="text-hinoki-200">非預約制自由席</strong>，請於濃飛巴士中心櫃檯兌換車票，在 4 號乘車處排隊。</li>
+              <li>• <strong class="text-white">去程備用（非預約）：</strong>10:50、11:50（預計搭 08:50）。</li>
+              <li>• <strong class="text-white">回程備用（非預約）：</strong>13:15、17:30 末班（預計搭 15:15）。</li>
+              <li>• <strong class="text-amber-300">雪季注意：</strong>降雪易延誤且人多，建議提早 30–40 分鐘排隊。</li>
+            </ul>
+          </div>
+        `;
+      } else if (currentDay === 'day5') {
+        specialCard = `
+          <div class="winter-hero text-white rounded-2xl p-4 mb-4 shadow-md border border-hinoki-500/30">
+            <div class="flex items-center gap-2 text-hinoki-300 font-serif font-bold text-sm mb-2">
+              <i class="fa-solid fa-bus-simple"></i> 長島 Outlet 高速巴士攻略
+            </div>
+            <ul class="text-xs text-indigoSnow-100 space-y-1.5 leading-relaxed">
+              <li>• <strong class="text-hinoki-200">名鐵巴士中心：</strong>4 樓 22 號月台直達車，車程約 50 分鐘，單程 ¥1,500（3F 窗口可買來回票 ¥2,900），免預約可刷 IC 卡。</li>
+              <li>• <strong class="text-white">榮 綠洲 21（離飯店更近）：</strong>10 號乘車處三重交通直達車，08:15 / 09:00 / 10:00 發車，回程 18:05 / 19:05。</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Horizontal Day Selector -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 -mx-1 px-1">
+          ${DAY_META.map(d => {
+            const active = d.key === currentDay;
+            return `
+              <button onclick="selectDay('${d.key}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-left transition border ${
+                active
+                  ? 'bg-indigoSnow-800 text-white border-indigoSnow-800 shadow-md'
+                  : 'bg-white text-indigoSnow-800 border-indigoSnow-100 hover:border-hinoki-400'
+              }">
+                <div class="text-[10px] font-bold ${active ? 'text-hinoki-300' : 'text-hinoki-600'}">${d.label}</div>
+                <div class="text-xs font-semibold whitespace-nowrap">${d.date}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Day Header -->
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-indigoSnow-900">${meta.label}｜${meta.date}</h2>
+            <p class="text-xs text-slate-500">${meta.sub}</p>
+          </div>
+          <button onclick="openAddItineraryModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-plus mr-1"></i>新增行程
+          </button>
+        </div>
+
+        ${specialCard}
+
+        <!-- Timeline List -->
+        <div class="space-y-2.5">
+          ${items.map(item => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${item.done ? 'border-emerald-200 bg-emerald-50/30' : 'border-indigoSnow-100'} flex items-start gap-3 transition">
+              <button onclick="toggleItineraryDone('${item.id}')" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+                item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-hinoki-500'
+              }">
+                ${item.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded-md">${item.time}</span>
+                  ${statusBadge(item.status)}
+                </div>
+                <div class="font-semibold text-sm ${item.done ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${item.title}</div>
+                ${item.note ? `<div class="text-xs text-slate-500 mt-1 leading-relaxed">${item.note}</div>` : ''}
+              </div>
+              <button onclick="openEditItineraryModal('${item.id}')" class="shrink-0 w-8 h-8 rounded-xl text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center transition">
+                <i class="fa-regular fa-pen-to-square text-sm"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleItineraryDone(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function openAddItineraryModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增行程（${currentDay.toUpperCase()}）</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">時間</label>
+            <input id="itTime" type="text" placeholder="例如：14:30" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">行程標題</label>
+            <input id="itTitle" type="text" placeholder="輸入景點或活動名稱" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">狀態標籤</label>
+            <select id="itStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="normal">一般行程</option>
+              <option value="booked">已預訂</option>
+              <option value="pending">待確認/預約</option>
+              <option value="transit">交通</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">備註</label>
+            <textarea id="itNote" rows="2" placeholder="輸入交通方式、提醒或地址" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewItinerary()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewItinerary() {
+      const time = document.getElementById('itTime').value.trim() || '彈性';
+      const title = document.getElementById('itTitle').value.trim();
+      const status = document.getElementById('itStatus').value;
+      const note = document.getElementById('itNote').value.trim();
+      if (!title) return showToast('請輸入行程標題', 'fa-circle-exclamation text-amber-400');
+      appState.itinerary[currentDay].push({ id: 'it-' + Date.now(), time, title, status, note, done: false });
+      closeModal();
+      saveState();
+      showToast('已新增行程');
+    }
+
+    function openEditItineraryModal(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (!item) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯行程</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">時間</label>
+            <input id="editItTime" type="text" value="${item.time}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">標題</label>
+            <input id="editItTitle" type="text" value="${item.title}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">備註</label>
+            <textarea id="editItNote" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${item.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteItinerary('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditItinerary('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">更新儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditItinerary(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (!item) return;
+      item.time = document.getElementById('editItTime').value.trim();
+      item.title = document.getElementById('editItTitle').value.trim();
+      item.note = document.getElementById('editItNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新行程');
+    }
+
+    function deleteItinerary(id) {
+      appState.itinerary[currentDay] = appState.itinerary[currentDay].filter(i => i.id !== id);
+      closeModal();
+      saveState();
+      showToast('已刪除行程');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 3: FOOD COLLECTION
+    // -------------------------------------------------------------------------
+    function setFoodFilter(region) {
+      foodFilter = region;
+      renderCurrentTab();
+    }
+
+    function renderFood() {
+      const regions = ['全部', '名古屋', '高山', '白川鄉'];
+      const filtered = foodFilter === '全部' ? appState.foods : appState.foods.filter(f => f.region === foodFilter);
+
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif font-bold text-lg text-indigoSnow-900">美食收藏清單</h2>
+          <button onclick="openAddFoodModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i>新增餐廳
+          </button>
+        </div>
+
+        <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+          ${regions.map(r => `
+            <button onclick="setFoodFilter('${r}')" class="px-4 py-1.5 rounded-full text-xs font-medium transition border ${
+              foodFilter === r ? 'bg-indigoSnow-800 text-white border-indigoSnow-800' : 'bg-white text-slate-600 border-indigoSnow-100'
+            }">${r}</button>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${filtered.map(f => `
+            <article class="bg-white rounded-2xl p-4 shadow-sm border ${f.visited ? 'border-emerald-200 bg-emerald-50/20' : 'border-indigoSnow-100'} flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigoSnow-800 text-white">${f.region}</span>
+                    ${f.visited ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">已造訪</span>' : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <a href="${f.mapUrl}" target="_blank" rel="noopener" class="text-xs text-hinoki-600 hover:text-hinoki-700 font-medium px-2 py-1 rounded-lg bg-hinoki-50">
+                      <i class="fa-solid fa-map-pin mr-0.5"></i>地圖
+                    </a>
+                    <button onclick="toggleFoodVisited('${f.id}')" class="w-7 h-7 rounded-lg flex items-center justify-center transition ${
+                      f.visited ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400 hover:text-emerald-600'
+                    }" title="切換已造訪">
+                      <i class="fa-solid fa-check text-xs"></i>
+                    </button>
+                    <button onclick="openEditFoodModal('${f.id}')" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-400 hover:text-indigoSnow-800 flex items-center justify-center">
+                      <i class="fa-regular fa-pen-to-square text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+                <h3 class="font-bold text-sm mb-2 ${f.visited ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${f.name}</h3>
+                <div class="space-y-1 text-xs text-slate-600">
+                  <div><i class="fa-solid fa-yen-sign w-4 text-slate-400"></i> ${f.price}</div>
+                  <div><i class="fa-solid fa-star w-4 text-hinoki-500"></i> <span class="text-indigoSnow-900 font-medium">${f.recommend}</span></div>
+                  <div class="text-[11px] text-slate-500"><i class="fa-regular fa-calendar-check w-4 text-indigoSnow-700"></i>${f.booking}</div>
+                  ${f.note ? `<div class="mt-2 p-2 rounded-xl bg-hinoki-50 text-[11px] text-hinoki-700 border border-hinoki-200/70"><i class="fa-regular fa-note-sticky mr-1"></i>${f.note}</div>` : ''}
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleFoodVisited(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (f) {
+        f.visited = !f.visited;
+        saveState();
+      }
+    }
+
+    function openAddFoodModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增美食收藏</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">地區</label>
+            <select id="fRegion" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="名古屋">名古屋</option>
+              <option value="高山">高山</option>
+              <option value="白川鄉">白川鄉</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">餐廳名稱</label>
+            <input id="fName" type="text" placeholder="輸入餐廳名稱" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">價位區間</label>
+            <input id="fPrice" type="text" placeholder="¥1,500–¥3,000" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">推薦餐點</label>
+            <input id="fRec" type="text" placeholder="必點招牌菜" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">預約資訊 / 備註</label>
+            <input id="fBook" type="text" placeholder="現場排隊 / 建議預約" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewFood()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">新增</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewFood() {
+      const name = document.getElementById('fName').value.trim();
+      if (!name) return showToast('請輸入餐廳名稱', 'fa-circle-exclamation text-amber-400');
+      const region = document.getElementById('fRegion').value;
+      appState.foods.unshift({
+        id: 'f-' + Date.now(),
+        region,
+        name,
+        price: document.getElementById('fPrice').value.trim() || '¥1,000–¥3,000',
+        recommend: document.getElementById('fRec').value.trim() || '招牌料理',
+        booking: document.getElementById('fBook').value.trim() || '現場候位',
+        mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + region)}`,
+        note: '',
+        visited: false,
+      });
+      closeModal();
+      saveState();
+      showToast('已新增至美食收藏');
+    }
+
+    function openEditFoodModal(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (!f) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯餐廳筆記</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">餐廳名稱</label>
+            <input id="efName" type="text" value="${f.name}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">自訂筆記（預約時間、心得等）</label>
+            <textarea id="efNote" rows="3" placeholder="例如：已預約 1/11 18:00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${f.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteFood('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditFood('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditFood(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (!f) return;
+      f.name = document.getElementById('efName').value.trim();
+      f.note = document.getElementById('efNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新餐廳筆記');
+    }
+
+    function deleteFood(id) {
+      appState.foods = appState.foods.filter(x => x.id !== id);
+      closeModal();
+      saveState();
+      showToast('已移除餐廳');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 4: SHOPPING COLLECTION
+    // -------------------------------------------------------------------------
+    function renderShopping() {
+      const boughtCount = appState.shopping.filter(s => s.bought).length;
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-indigoSnow-900">購物收藏清單</h2>
+            <p class="text-xs text-slate-500">已購 ${boughtCount} / ${appState.shopping.length} 項</p>
+          </div>
+          <button onclick="openAddShoppingModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i>新增品項
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          ${appState.shopping.map(item => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${item.bought ? 'border-emerald-200 bg-emerald-50/30' : 'border-indigoSnow-100'} flex items-start gap-3">
+              <button onclick="toggleShoppingBought('${item.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+                item.bought ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-hinoki-500'
+              }">
+                ${item.bought ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm ${item.bought ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${item.name}</span>
+                  ${item.area ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-hinoki-50 text-hinoki-700 border border-hinoki-200">${item.area}</span>` : ''}
+                </div>
+                <div class="text-xs text-slate-500 mt-1">${item.note || '無備註'}</div>
+              </div>
+              <button onclick="openEditShoppingModal('${item.id}')" class="shrink-0 w-8 h-8 rounded-xl text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center">
+                <i class="fa-regular fa-pen-to-square text-sm"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleShoppingBought(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (item) {
+        item.bought = !item.bought;
+        saveState();
+      }
+    }
+
+    function openAddShoppingModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增購物項目</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">品牌或品項名稱</label>
+            <input id="sName" type="text" placeholder="例如：Uniqlo 發熱衣" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">地點提醒</label>
+            <input id="sArea" type="text" placeholder="例如：長島 Outlet / 榮商圈" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">採買筆記</label>
+            <textarea id="sNote" rows="2" placeholder="尺寸、色號或預算備註" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewShopping()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">新增</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewShopping() {
+      const name = document.getElementById('sName').value.trim();
+      if (!name) return showToast('請輸入品項名稱', 'fa-circle-exclamation text-amber-400');
+      appState.shopping.push({
+        id: 's-' + Date.now(),
+        name,
+        area: document.getElementById('sArea').value.trim(),
+        note: document.getElementById('sNote').value.trim(),
+        bought: false,
+      });
+      closeModal();
+      saveState();
+      showToast('已新增購物清單');
+    }
+
+    function openEditShoppingModal(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (!item) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯購物筆記</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">名稱</label>
+            <input id="esName" type="text" value="${item.name}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">筆記</label>
+            <textarea id="esNote" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${item.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteShopping('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditShopping('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditShopping(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (!item) return;
+      item.name = document.getElementById('esName').value.trim();
+      item.note = document.getElementById('esNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新筆記');
+    }
+
+    function deleteShopping(id) {
+      appState.shopping = appState.shopping.filter(s => s.id !== id);
+      closeModal();
+      saveState();
+      showToast('已移除品項');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 5: BUDGET & 18-ITEM CHECKLIST
+    // -------------------------------------------------------------------------
+    function setBudgetSubTab(sub) {
+      budgetSubTab = sub;
+      renderCurrentTab();
+    }
+
+    function renderBudgetAndChecklist() {
+      return `
+        <div class="bg-indigoSnow-100/80 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-4">
+          <button onclick="setBudgetSubTab('budget')" class="py-2 rounded-xl text-xs font-bold transition ${
+            budgetSubTab === 'budget' ? 'bg-white text-indigoSnow-900 shadow-sm' : 'text-slate-500'
+          }"><i class="fa-solid fa-coins mr-1.5 text-hinoki-500"></i>兩人預算＆記帳</button>
+          <button onclick="setBudgetSubTab('checklist')" class="py-2 rounded-xl text-xs font-bold transition ${
+            budgetSubTab === 'checklist' ? 'bg-white text-indigoSnow-900 shadow-sm' : 'text-slate-500'
+          }"><i class="fa-solid fa-list-check mr-1.5 text-hinoki-500"></i>18 項行前清單</button>
+        </div>
+
+        ${budgetSubTab === 'budget' ? renderBudgetView() : renderChecklistView()}
+      `;
+    }
+
+    function renderBudgetView() {
+      const rate = Number(appState.budget.rate) || 0.215;
+      const totalBudgetJpy = appState.budget.categories.reduce((sum, c) => sum + (Number(c.amountJpy) || 0), 0);
+      const totalBudgetTwd = Math.round(totalBudgetJpy * rate);
+
+      const totalSpentJpy = appState.budget.expenses.reduce((sum, e) => {
+        const amt = Number(e.amount) || 0;
+        return sum + (e.currency === 'JPY' ? amt : Math.round(amt / rate));
+      }, 0);
+      const totalSpentTwd = Math.round(totalSpentJpy * rate);
+
+      return `
+        <div class="winter-hero text-white rounded-3xl p-5 shadow-md mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-hinoki-200 font-medium">兩人合計預算總覽</span>
+            <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full text-[11px]">
+              <span>1 JPY =</span>
+              <input type="number" step="0.001" value="${rate}" onchange="updateRate(this.value)" class="w-14 bg-transparent text-hinoki-300 font-mono font-bold text-center border-b border-hinoki-400/50 focus:outline-none" />
+              <span>TWD</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div class="text-[11px] text-indigoSnow-200">兩人預算合計</div>
+              <div class="font-mono font-bold text-lg text-white">¥${totalBudgetJpy.toLocaleString()}</div>
+              <div class="text-xs text-hinoki-300">≈ NT$ ${totalBudgetTwd.toLocaleString()}</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div class="text-[11px] text-indigoSnow-200">實際已花費</div>
+              <div class="font-mono font-bold text-lg text-emerald-300">¥${totalSpentJpy.toLocaleString()}</div>
+              <div class="text-xs text-emerald-200">≈ NT$ ${totalSpentTwd.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-indigoSnow-200 flex justify-between pt-2 border-t border-white/10">
+            <span>每人平均預算：NT$ ${Math.round(totalBudgetTwd / 2).toLocaleString()}</span>
+            <span>每人已花費：NT$ ${Math.round(totalSpentTwd / 2).toLocaleString()}</span>
+          </div>
+        </div>
+
+        <section class="mb-5">
+          <h3 class="font-serif font-bold text-sm text-indigoSnow-900 mb-2.5">預算項目（點擊日圓金額即可修改）</h3>
+          <div class="bg-white rounded-2xl shadow-sm border border-indigoSnow-100 divide-y divide-slate-100">
+            ${appState.budget.categories.map(c => `
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-medium text-sm text-indigoSnow-900">${c.name}</div>
+                  <div class="text-[11px] text-slate-400">≈ NT$ ${Math.round((Number(c.amountJpy) || 0) * rate).toLocaleString()}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-xs text-slate-400 font-mono">¥</span>
+                  <input type="number" value="${c.amountJpy}" onchange="updateBudgetCategory('${c.id}', this.value)" class="w-24 text-right font-mono text-sm font-semibold text-indigoSnow-900 bg-indigoSnow-50 px-2 py-1 rounded-lg border border-indigoSnow-100 focus:outline-none focus:border-hinoki-500" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-serif font-bold text-sm text-indigoSnow-900">花費明細記帳本</h3>
+            <button onclick="openAddExpenseModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i>記一筆
+            </button>
+          </div>
+          <div class="space-y-2">
+            ${appState.budget.expenses.length === 0 ? '<div class="text-center text-xs text-slate-400 py-6 bg-white rounded-2xl border border-dashed border-slate-200">尚無記帳紀錄，點擊上方「記一筆」開始記錄</div>' : ''}
+            ${appState.budget.expenses.map(e => {
+              const twd = e.currency === 'TWD' ? Number(e.amount) : Math.round(Number(e.amount) * rate);
+              return `
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="px-1.5 py-0.5 rounded bg-indigoSnow-50 text-indigoSnow-700 text-[10px] font-medium">${e.category}</span>
+                      <span class="text-[11px] text-slate-400 font-mono">${e.date}</span>
+                    </div>
+                    <div class="font-semibold text-sm text-indigoSnow-900 truncate">${e.title}</div>
+                    ${e.note ? `<div class="text-[11px] text-slate-400 truncate">${e.note}</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="text-right">
+                      <div class="font-mono font-bold text-sm text-indigoSnow-900">${e.currency === 'JPY' ? '¥' : 'NT$'}${Number(e.amount).toLocaleString()}</div>
+                      <div class="text-[10px] text-slate-400">≈ NT$ ${twd.toLocaleString()}</div>
+                    </div>
+                    <button onclick="deleteExpense('${e.id}')" class="w-7 h-7 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 flex items-center justify-center">
+                      <i class="fa-regular fa-trash-can text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function updateRate(val) {
+      const num = parseFloat(val);
+      if (num > 0) {
+        appState.budget.rate = num;
+        saveState();
+        showToast(`匯率已更新為 ${num}`);
+      }
+    }
+
+    function updateBudgetCategory(id, val) {
+      const cat = appState.budget.categories.find(c => c.id === id);
+      if (cat) {
+        cat.amountJpy = Math.max(0, parseInt(val, 10) || 0);
+        saveState();
+      }
+    }
+
+    function openAddExpenseModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增花費明細</h3>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">幣別</label>
+              <select id="exCurr" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                <option value="JPY">日圓 (JPY)</option>
+                <option value="TWD">新台幣 (TWD)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">分類</label>
+              <select id="exCat" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                <option value="餐飲">餐飲</option>
+                <option value="交通">交通</option>
+                <option value="購物">購物</option>
+                <option value="住宿">住宿</option>
+                <option value="門票雜費">門票雜費</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">項目名稱</label>
+            <input id="exTitle" type="text" placeholder="例如：味藏天國飛驒牛晚餐" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">金額</label>
+            <input id="exAmt" type="number" placeholder="輸入金額" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">備註（選填）</label>
+            <input id="exNote" type="text" placeholder="刷卡 / 現金" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewExpense()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewExpense() {
+      const title = document.getElementById('exTitle').value.trim();
+      const amount = parseFloat(document.getElementById('exAmt').value);
+      if (!title || !amount || amount <= 0) return showToast('請輸入項目名稱與有效金額', 'fa-circle-exclamation text-amber-400');
+      const today = new Date().toISOString().slice(0, 10);
+      appState.budget.expenses.unshift({
+        id: 'e-' + Date.now(),
+        date: today,
+        category: document.getElementById('exCat').value,
+        title,
+        amount,
+        currency: document.getElementById('exCurr').value,
+        note: document.getElementById('exNote').value.trim(),
+      });
+      closeModal();
+      saveState();
+      showToast('已新增記帳紀錄');
+    }
+
+    function deleteExpense(id) {
+      appState.budget.expenses = appState.budget.expenses.filter(e => e.id !== id);
+      saveState();
+      showToast('已刪除記帳紀錄');
+    }
+
+    function renderChecklistView() {
+      const total = appState.checklist.length;
+      const doneCount = appState.checklist.filter(c => c.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigoSnow-100 mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-serif font-bold text-sm text-indigoSnow-900">行前準備進度</span>
+            <span class="text-xs font-mono font-bold text-hinoki-600">${doneCount} / ${total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-indigoSnow-50 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigoSnow-800 to-hinoki-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <input id="newCheckInput" type="text" placeholder="新增自訂行前待辦事項..." class="flex-1 px-3.5 py-2.5 bg-white border border-indigoSnow-100 rounded-xl text-sm focus:outline-none focus:border-hinoki-500" />
+          <button onclick="addChecklistItem()" class="px-4 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium shrink-0">新增</button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-indigoSnow-100 divide-y divide-slate-100 overflow-hidden">
+          ${appState.checklist.map(c => `
+            <div class="p-3.5 flex items-center justify-between gap-3 ${c.done ? 'bg-emerald-50/20' : ''}">
+              <button onclick="toggleChecklist('${c.id}')" class="flex items-center gap-3 flex-1 text-left min-w-0">
+                <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${
+                  c.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'
+                }">
+                  ${c.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                </div>
+                <span class="text-sm ${c.done ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${c.text}</span>
+              </button>
+              <button onclick="deleteChecklist('${c.id}')" class="w-7 h-7 rounded-lg text-slate-300 hover:text-rose-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleChecklist(id) {
+      const item = appState.checklist.find(c => c.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function addChecklistItem() {
+      const input = document.getElementById('newCheckInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.checklist.push({ id: 'c-' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      showToast('已新增待辦事項');
+    }
+
+    function deleteChecklist(id) {
+      appState.checklist = appState.checklist.filter(c => c.id !== id);
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('overview');
+      checkIncomingSyncHash();
+    });
+  </script>
+</body>
+</html>
