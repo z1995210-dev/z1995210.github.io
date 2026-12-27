@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 名古屋・高山・白川鄉 雙人冬旅</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoSnow: {
+              50: '#f1f5f9',
+              100: '#e2e8f0',
+              200: '#cbd5e1',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+            hinoki: {
+              50: '#fdfaf3',
+              100: '#f7efe0',
+              200: '#ebd8b7',
+              400: '#d6ba84',
+              500: '#c8a96e',
+              600: '#ab8a4f',
+              700: '#8a6d3b',
+            },
+            snowWhite: '#fafaf8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fafaf8;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+    .glass-header {
+      background: rgba(30, 41, 59, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .winter-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="glass-header text-white sticky top-0 z-40 shadow-md border-b border-hinoki-500/30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-hinoki-500/20 border border-hinoki-400/40 flex items-center justify-center shrink-0 text-hinoki-400">
+          <i class="fa-regular fa-snowflake text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif font-bold text-base sm:text-lg tracking-wide truncate text-white">
+            名古屋・高山・白川鄉
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-indigoSnow-200">
+            <span>2027/01/10–01/15</span>
+            <span>•</span>
+            <span id="syncStatusIndicator" class="inline-flex items-center gap-1 text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              本機已儲存
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="quickPullBtn" onclick="pullFromCloud(false)" title="從雲端拉取最新進度" class="hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white items-center justify-center transition">
+          <i class="fa-solid fa-cloud-arrow-down text-sm"></i>
+        </button>
+        <button onclick="openSyncModal()" class="flex items-center gap-1.5 bg-hinoki-500 hover:bg-hinoki-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>雲端同步</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Incoming Sync Banner (Hidden by default, shown when #sync=... is detected) -->
+  <div id="syncBanner" class="hidden max-w-3xl w-full mx-auto px-4 pt-4">
+    <div class="bg-hinoki-50 border-2 border-hinoki-500 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-hinoki-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-sm text-indigoSnow-900">收到旅伴分享的最新進度</div>
+          <div class="text-xs text-slate-600 mt-0.5">是否要匯入並更新目前的行程、筆記、預算與清單？</div>
+        </div>
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button onclick="dismissIncomingSync()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">略過</button>
+        <button onclick="applyIncomingSync()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold bg-indigoSnow-800 text-white hover:bg-indigoSnow-900 shadow-sm">確認匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-28">
+    <!-- Dynamic Tab Content Rendered Here -->
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
+  <nav class="glass-nav fixed bottom-0 left-0 right-0 z-40 border-t border-indigoSnow-100 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-safe">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 pt-1.5">
+      <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-compass text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">總覽</span>
+      </button>
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-regular fa-calendar-days text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">行程</span>
+      </button>
+      <button onclick="switchTab('food')" data-tab="food" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-utensils text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">美食</span>
+      </button>
+      <button onclick="switchTab('shopping')" data-tab="shopping" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-bag-shopping text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">購物</span>
+      </button>
+      <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <i class="fa-solid fa-wallet text-lg mb-0.5"></i>
+        <span class="text-[11px] font-medium">預算清單</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Modal Overlay -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-indigoSnow-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalContent" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] overflow-y-auto p-5">
+      <!-- Modal Body Injected Here -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastMsg" class="bg-indigoSnow-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-hinoki-500/40 flex items-center gap-2 whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT TRIP DATA & CLOUD SYNC CONFIG
+    // =========================================================================
+    // 【重要】將 Google Apps Script 部署後的網址貼在下方引號內，上傳 GitHub 後您與旅伴就會自動同步！
+    const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyyC1iivd_WpriSUC4aG44JHUwLRVdWiC2yFK2_A15SxLpsuEgvmwIFtkkFxqae6MP1RA/exec';
+    const STORAGE_KEY = 'nagoya_trip_2027_standalone_v2';
+    const CLOUD_URL_KEY = 'nagoya_trip_2027_cloud_url';
+    const CLOUD_UPDATED_KEY = 'nagoya_trip_2027_cloud_updated_at';
+
+    const GAS_SCRIPT_TEMPLATE = `function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var dataStr = sheet.getRange('A1').getValue();
+  var updatedAt = sheet.getRange('B1').getValue() || 0;
+  var payload = {
+    ok: true,
+    updatedAt: Number(updatedAt) || 0,
+    data: dataStr ? JSON.parse(dataStr) : null
+  };
+  return ContentService.createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var body = JSON.parse(e.postData.contents);
+    var now = Date.now();
+    sheet.getRange('A1').setValue(JSON.stringify(body.data));
+    sheet.getRange('B1').setValue(now);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, updatedAt: now }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    const DEFAULT_STATE = {
+      overview: {
+        hero: {
+          badge: '2027 冬季雙人自由行・6 天 5 夜',
+          title: '名古屋・飛驒高山・白川鄉',
+          subtitle: '2027/01/10（日）– 01/15（五）｜2 人同行｜已含合掌村＆長島 Outlet',
+          outbound: '1/10 18:50',
+          inbound: '1/15 21:00',
+        },
+        passPeriod: '1/11（一）– 1/13（三）',
+        tickets: [
+          { id: 'tk1', title: '去程｜1/11（一）特急飛驒 83 號', status: '已訂位', route: '13:38 名古屋 → 16:24 高山', seat: '普通禁菸指定席｜2 號車 10A、10B' },
+          { id: 'tk2', title: '回程｜1/13（三）特急飛驒 16 號', status: '已訂位', route: '15:34 高山 → 18:06 名古屋', seat: '普通禁菸指定席｜6 號車 10A、10B' },
+        ],
+        hotels: [
+          { id: 'h1', dates: '1/10（1 晚）', name: '東橫 INN 中部國際機場', transit: '機場免費接駁車直達（約 5 分）或步行 7 分', note: '附免費早餐，晚班機首選', mapUrl: 'https://www.google.com/maps/search/?api=1&query=東横INN+中部国際空港' },
+          { id: 'h2', dates: '1/11 – 1/12（2 晚）', name: 'RESIDENCE HOTEL 高山站前', transit: 'JR 高山站＆濃飛巴士中心步行約 3 分鐘', note: '搭車往白川鄉、寄放行李超便利', mapUrl: 'https://www.google.com/maps/search/?api=1&query=RESIDENCE+HOTEL+高山駅前' },
+          { id: 'h3', dates: '1/13 – 1/14（2 晚）', name: 'Hotel Vista Nagoya Nishiki 威斯特酒店', transit: '地鐵久屋大通站步行 2 分／榮站步行 5 分', note: '名古屋榮商圈，近綠洲 21 與唐吉訶德', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Vista+Nagoya+Nishiki' },
+        ],
+        transitPasses: [
+          { id: 'tp1', name: '週末環保票（ドニチエコきっぷ）', desc: '限週六日、國定假日、每月 8 日｜地鐵＋市巴士＋觀光巴士', price: '¥620' },
+          { id: 'tp2', name: '地下鐵全線 24 小時券', desc: '平假日皆可用｜首次進站起 24 小時內有效（可跨日）', price: '¥760' },
+          { id: 'tp3', name: '巴士・地下鐵全線一日券', desc: '平假日皆可用｜當日地鐵＋市巴士＋觀光巴士無限搭', price: '¥870' },
+          { id: 'tp4', name: 'Me～guru 觀光巴士 1DAY 券', desc: '僅限觀光循環巴士（週一停駛，遇假日順延）', price: '¥500' },
+        ],
+        transitNote: '以上皆不含名鐵（往機場）、JR 與長島 Outlet 巴士。出示一日券可享名古屋城等景點門票折扣；若僅搭 2–3 趟短程地鐵，直接刷 IC 卡更划算。',
+      },
+
+      itinerary: {
+        day1: [
+          { id: 'd1-1', time: '18:50', title: '抵達中部國際機場 (NGO)', status: 'booked', transit: '國際線航班抵達第一航廈', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+セントレア', note: '已預訂去程航班，準時抵達第一航廈', done: false },
+          { id: 'd1-2', time: '18:50–20:00', title: '入境審查、領取行李', status: 'normal', transit: '第一航廈 2F 抵達大廳步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+第1ターミナル', note: '提前準備 Visit Japan Web QR Code', done: false },
+          { id: 'd1-3', time: '20:00–20:45', title: '機場晚餐', status: 'normal', transit: '第一航廈 4F 藍天城步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+スカイタウン', note: '第一航廈 4F 藍天城有多家名古屋美食', done: false },
+          { id: 'd1-4', time: '21:00', title: '搭乘飯店免費接駁車', status: 'transit', transit: '機場交通廣場搭乘東橫 INN 免費接駁車（約 5 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+アクセスプラザ', note: '前往東橫 INN 中部國際機場', done: false },
+          { id: 'd1-5', time: '21:15', title: '東橫 INN 中部國際機場 入住', status: 'booked', transit: '接駁車直達飯店門口（或從機場步行約 7 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=東横INN+中部国際空港', note: '已預訂住宿一晚', done: false },
+          { id: 'd1-6', time: '22:00', title: '便利商店採買、休息', status: 'normal', transit: '飯店周邊步行 1–3 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=東横INN+中部国際空港+コンビニ', note: '買好隔天車上水與零食，早點休息', done: false },
+        ],
+        day2: [
+          { id: 'd2-1', time: '07:30', title: '飯店早餐', status: 'normal', transit: '飯店 1F 餐廳', mapUrl: 'https://www.google.com/maps/search/?api=1&query=東横INN+中部国際空港', note: '東橫 INN 免費早餐', done: false },
+          { id: 'd2-2', time: '09:00', title: '搭乘名鐵前往名古屋站', status: 'transit', transit: '名鐵空港線 μ-SKY（28 分）或特急（35 分）往名鐵名古屋', mapUrl: 'https://www.google.com/maps/search/?api=1&query=名鉄名古屋駅', note: '可刷 IC 卡（搭 μ-SKY 需另購特別車票 ¥450）', done: false },
+          { id: 'd2-3', time: '10:00', title: '領取 JR 飛驒高山三日券、寄放行李', status: 'booked', transit: 'JR 名古屋站綠色窗口／人工櫃檯＆投幣置物櫃', mapUrl: 'https://www.google.com/maps/search/?api=1&query=JR名古屋駅', note: '三日券使用期間 1/11–1/13，一併領取去回程指定席票', done: false },
+          { id: 'd2-4', time: '10:30–11:45', title: 'JR 高島屋、Hands 購物', status: 'normal', transit: 'JR 名古屋站直結（Hands 位於 5–11F）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ハンズ名古屋店+JR名古屋タカシマヤ', note: '可先尋找 ASHIMARU 鞋墊與日系生活雜貨', done: false },
+          { id: 'd2-5', time: '11:45–12:45', title: '味噌豬排午餐', status: 'normal', transit: 'JR 名古屋站步行約 3–5 分（名鐵百貨 9F 或 ESCA 地下街）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=矢場とん+名古屋駅エスカ店', note: '推薦矢場とん味噌豬排', done: false },
+          { id: 'd2-6', time: '13:38–16:24', title: '搭乘 JR 特急飛驒 83 號往高山', status: 'booked', transit: 'JR 名古屋站 11 號月台出發（車程 2 小時 46 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=JR高山駅', note: '已預訂普通禁菸指定席｜2 號車 10A、10B', done: false },
+          { id: 'd2-7', time: '16:30', title: '濃飛巴士中心確認合掌村換票方式', status: 'pending', transit: 'JR 高山站東口（乘鞍口）出站左轉步行 1 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター', note: '確認隔天非預約自由席兌換與 4 號月台排隊動線', done: false },
+          { id: 'd2-8', time: '17:00', title: 'RESIDENCE HOTEL 高山站前 入住', status: 'booked', transit: 'JR 高山站步行約 3 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=RESIDENCE+HOTEL+高山駅前', note: '已預訂兩晚（1/11–1/12）', done: false },
+          { id: 'd2-9', time: '18:00', title: '飛驒牛燒肉晚餐', status: 'pending', transit: '飯店步行約 5–10 分（味藏天國近高山站／丸明近古街）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=味蔵天国+高山', note: '推薦味藏天國或丸明（建議提前預約或早點抽號碼牌）', done: false },
+        ],
+        day3: [
+          { id: 'd3-1', time: '07:45', title: '濃飛巴士中心排隊', status: 'transit', transit: '飯店步行約 3 分至濃飛巴士中心 4 號乘車處', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター', note: '雪季人潮多，建議提早 30–40 分鐘排隊', done: false },
+          { id: 'd3-2', time: '08:50–09:40', title: '搭乘非預約制巴士前往白川鄉', status: 'transit', transit: '濃飛巴士非預約制自由席（車程約 50 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷バスターミナル', note: '持三日券兌換之車票上車，抵達白川鄉巴士總站', done: false },
+          { id: 'd3-3', time: '10:00', title: '荻町城跡展望台', status: 'normal', transit: '和田家前搭展望台接駁小巴（單程 ¥300，每 20 分一班）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=荻町城跡展望台+白川郷', note: '冬季步道積雪易滑，建議搭接駁車上山拍合掌村全景', done: false },
+          { id: 'd3-4', time: '11:00', title: '和田家參觀', status: 'normal', transit: '接駁車下山即達／巴士總站步行約 5 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=和田家+白川郷', note: '合掌村最具代表性的國家重要文化財', done: false },
+          { id: 'd3-5', time: '12:00', title: '合掌村午餐', status: 'normal', transit: '合掌村主街步行 5–10 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+食事処', note: '推薦手打蕎麥麵、朴葉味噌或鄉土料理', done: false },
+          { id: 'd3-6', time: '13:00', title: '明善寺、合掌村街道散步', status: 'normal', transit: '村內全程步行（約 15–20 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=明善寺+白川郷', note: '雪地濕滑請穿防水防滑鞋，可找景觀咖啡廳小憩', done: false },
+          { id: 'd3-7', time: '14:00', title: '相逢橋、伴手禮', status: 'normal', transit: '明善寺步行約 10 分至相逢橋，再走 10 分回巴士總站', mapUrl: 'https://www.google.com/maps/search/?api=1&query=であい橋+白川郷', note: '經典吊橋拍照，預留時間走回巴士站', done: false },
+          { id: 'd3-8', time: '15:15–16:05', title: '搭乘非預約制巴士返回高山', status: 'transit', transit: '白川鄉巴士總站搭濃飛巴士非預約制（車程約 50 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷バスターミナル', note: '建議 14:30 前回到巴士站排隊', done: false },
+          { id: 'd3-9', time: '17:00', title: '高山市區散步', status: 'normal', transit: '高山站周邊步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山駅+周辺', note: '逛逛車站周邊或超市採買水果宵夜', done: false },
+          { id: 'd3-10', time: '18:30', title: '晚餐', status: 'normal', transit: '高山市區步行 5–10 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山+居酒屋+飛騨牛', note: '高山特色料理或居酒屋', done: false },
+          { id: 'd3-11', time: '20:00', title: '飯店洗衣、休息', status: 'normal', transit: '步行返回 RESIDENCE HOTEL 高山站前', mapUrl: 'https://www.google.com/maps/search/?api=1&query=RESIDENCE+HOTEL+高山駅前', note: '整理行李準備隔天回名古屋', done: false },
+        ],
+        day4: [
+          { id: 'd4-1', time: '08:00', title: '早餐、退房、寄放行李', status: 'normal', transit: 'RESIDENCE HOTEL 高山站前櫃檯', mapUrl: 'https://www.google.com/maps/search/?api=1&query=RESIDENCE+HOTEL+高山駅前', note: '行李先寄放於櫃檯', done: false },
+          { id: 'd4-2', time: '08:30', title: '宮川朝市', status: 'normal', transit: '從飯店步行約 10 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=宮川朝市+高山', note: '逛在地農產、布丁、飛驒牛串燒與烤仙貝', done: false },
+          { id: 'd4-3', time: '09:30', title: '三町古街', status: 'normal', transit: '宮川朝市步行約 3 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=古い町並+上三之町+高山', note: '上三之町木造古街，清酒釀造廠與小物店', done: false },
+          { id: 'd4-4', time: '10:30', title: '飛驒牛握壽司', status: 'normal', transit: '上三之町古街內步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=飛騨こって牛+高山', note: '必吃「飛驒こって牛」仙貝盛裝握壽司', done: false },
+          { id: 'd4-5', time: '11:00', title: '中橋、高山陣屋', status: 'normal', transit: '三町古街步行約 3–5 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山陣屋', note: '紅色中橋雪景＋江戶時代官府遺跡', done: false },
+          { id: 'd4-6', time: '12:30', title: '高山拉麵午餐', status: 'normal', transit: '高山陣屋步行約 8 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=麺屋しらかわ+高山', note: '推薦「麵屋しらかわ」醬油拉麵', done: false },
+          { id: 'd4-7', time: '13:30', title: '咖啡、伴手禮、自由逛街', status: 'normal', transit: '古街與國分寺通步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=高山+カフェ+お土産', note: '最後採買高山味噌、飛驒娃娃伴手禮', done: false },
+          { id: 'd4-8', time: '14:45', title: '返回飯店領取行李、前往高山站', status: 'normal', transit: '飯店領行李後步行 3 分至 JR 高山站月台', mapUrl: 'https://www.google.com/maps/search/?api=1&query=JR高山駅', note: '預留 15–20 分鐘候車較從容', done: false },
+          { id: 'd4-9', time: '15:34–18:06', title: '搭乘 JR 特急飛驒 16 號返回名古屋', status: 'booked', transit: 'JR 高山站出發 → JR 名古屋站（車程 2 小時 32 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=JR名古屋駅', note: '已預訂普通禁菸指定席｜6 號車 10A、10B', done: false },
+          { id: 'd4-10', time: '18:30', title: 'Hotel Vista Nagoya Nishiki 威斯特酒店入住', status: 'booked', transit: '地鐵東山線名古屋站→榮站（5 分）步行 5 分／或櫻通線久屋大通站步行 2 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Vista+Nagoya+Nishiki', note: '已預訂兩晚（1/13–1/14）', done: false },
+          { id: 'd4-11', time: '19:00', title: '榮商圈晚餐', status: 'normal', transit: '飯店步行約 5–8 分鐘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=世界の山ちゃん+栄', note: '推薦世界的山將雞翅或山本屋本店味噌烏龍麵', done: false },
+          { id: 'd4-12', time: '20:30', title: '綠洲 21 & 中部電力 MIRAI TOWER 夜景', status: 'normal', transit: '飯店步行約 4–5 分鐘即達', mapUrl: 'https://www.google.com/maps/search/?api=1&query=オアシス21+中部電力+MIRAI+TOWER', note: '冬季點燈與水之宇宙船夜景必拍', done: false },
+        ],
+        day5: [
+          { id: 'd5-1', time: '08:30', title: '前往高速巴士乘車處', status: 'transit', transit: '飯店步行 5 分至「榮 綠洲 21」10 號月台，或搭地鐵至名鐵巴士中心 4F', mapUrl: 'https://www.google.com/maps/search/?api=1&query=名鉄バスセンター+名古屋', note: '綠洲 21 離飯店最近，班次以三重交通直達車為主', done: false },
+          { id: 'd5-2', time: '09:00', title: '搭乘直達巴士往三井 OUTLET PARK 爵士之夢長島', status: 'transit', transit: '名鐵／三重交通高速直達巴士（約 50–55 分，單程 ¥1,500 可刷 IC 卡）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク+ジャズドリーム長島', note: '直達長島溫泉站，免轉車最輕鬆', done: false },
+          { id: 'd5-3', time: '10:00–12:00', title: '運動品牌與鞋類採買', status: 'normal', transit: 'Outlet 園區內步行（South / North 區）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク+ジャズドリーム長島', note: '先衝 Onitsuka Tiger、ASICS、NB、Nike、Adidas', done: false },
+          { id: 'd5-4', time: '12:00–13:00', title: 'Outlet 午餐', status: 'normal', transit: '園區美食街 Swing Court / Ever Cafe', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ジャズドリーム長島+フードコート', note: '美食街可吃到名古屋名物（矢場豬排、雞三和等）', done: false },
+          { id: 'd5-5', time: '13:00–17:30', title: '精品、戶外與服飾購物', status: 'normal', transit: 'Outlet 園區內步行', mapUrl: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク+ジャズドリーム長島', note: 'The North Face、COACH、BEAMS、Polo Ralph Lauren', done: false },
+          { id: 'd5-6', time: '17:30–18:30', title: 'Outlet 晚餐', status: 'normal', transit: '園區餐廳或美食街', mapUrl: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク+ジャズドリーム長島', note: '吃飽再搭車回市區避開尖峰', done: false },
+          { id: 'd5-7', time: '18:30', title: '搭乘巴士返回名古屋', status: 'transit', transit: '長島溫泉巴士站搭直達車返榮（綠洲 21）或名鐵巴士中心', mapUrl: 'https://www.google.com/maps/search/?api=1&query=オアシス21+名古屋', note: '依現場時刻表上車，車程約 50–55 分', done: false },
+          { id: 'd5-8', time: '20:00', title: '榮商圈、唐吉訶德採買', status: 'normal', transit: '飯店步行約 5 分鐘至唐吉訶德榮本店', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+栄本店+名古屋', note: '補齊藥妝、零食伴手禮，帶護照享免稅', done: false },
+        ],
+        day6: [
+          { id: 'd6-1', time: '08:45', title: '退房、寄放行李於飯店', status: 'normal', transit: 'Hotel Vista Nagoya Nishiki 櫃檯', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Vista+Nagoya+Nishiki', note: '確認房間無遺留物品', done: false },
+          { id: 'd6-2', time: '09:00–11:30', title: '名古屋城、本丸御殿', status: 'normal', transit: '地鐵名城線久屋大通站→名古屋城站（2 分）7 號出口步行 5 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=名古屋城+本丸御殿', note: '必看金碧輝煌的本丸御殿，憑地鐵一日券可折抵門票', done: false },
+          { id: 'd6-3', time: '11:30–12:30', title: '鰻魚飯三吃午餐', status: 'normal', transit: '地鐵名城線名古屋城站→矢場町站（4 分）直結松坂屋南館 10F', mapUrl: 'https://www.google.com/maps/search/?api=1&query=あつた蓬莱軒+松坂屋店', note: '推薦あつた蓬萊軒，建議先抽號碼牌', done: false },
+          { id: 'd6-4', time: '13:00–15:00', title: '大須觀音、大須商店街', status: 'normal', transit: '地鐵名城線矢場町站→上前津站（2 分）步行 3 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=大須観音+大須商店街', note: '參拜大須觀音、逛古著、炸雞與鯛魚燒', done: false },
+          { id: 'd6-5', time: '15:00–15:30', title: '榮商圈最後採買', status: 'normal', transit: '地鐵名城線上前津站→榮站（3 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=栄+名古屋', note: '確認伴手禮與藥妝是否買齊', done: false },
+          { id: 'd6-6', time: '15:30–16:00', title: '回飯店領取行李', status: 'normal', transit: '榮站步行約 5 分返飯店', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Vista+Nagoya+Nishiki', note: '整理隨身與托運行李', done: false },
+          { id: 'd6-7', time: '16:00–17:30', title: '前往中部國際機場', status: 'transit', transit: '地鐵東山線榮站→名古屋站（5 分），轉乘名鐵 μ-SKY／特急往機場（約 30–35 分）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+セントレア', note: '預留轉乘與拉行李時間', done: false },
+          { id: 'd6-8', time: '18:00', title: '辦理登機及行李托運', status: 'booked', transit: '第一航廈 3F 出境大廳', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+第1ターミナル', note: '起飛前 3 小時抵達最安心', done: false },
+          { id: 'd6-9', time: '18:30–20:00', title: '機場免稅店、晚餐', status: 'normal', transit: '過安檢後免稅區／出境前 4F 藍天城', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+免税店', note: '最後採購蝦餅（えびせんべいの里）與白色戀人', done: false },
+          { id: 'd6-10', time: '21:00', title: '飛機起飛，返回台灣', status: 'booked', transit: '中部國際機場 NGO → 台灣', mapUrl: 'https://www.google.com/maps/search/?api=1&query=中部国際空港+セントレア', note: '平安返家，結束完美冬旅！', done: false },
+        ],
+      },
+
+      foods: [
+        // 名古屋
+        { id: 'f1', region: '名古屋', name: '矢場味噌豬排（矢場とん）', hours: '11:00–22:00', transit: 'JR 名古屋站 ESCA 地下街／名鐵百貨 9F 步行 3 分', price: '¥1,500–¥2,500', recommend: '鐵板味噌豬排、雙拼豬排', booking: '現場排隊', mapUrl: 'https://www.google.com/maps/search/?api=1&query=矢場とん+名古屋駅エスカ店', note: '', visited: false },
+        { id: 'f2', region: '名古屋', name: 'あつた蓬萊軒 鰻魚飯三吃', hours: '11:00–14:30 / 16:30–20:30', transit: '地鐵名城線矢場町站直結松坂屋南館 10F', price: '¥4,600–¥6,000', recommend: 'ひつまぶし（經典鰻魚飯三吃）', booking: '現場抽號碼牌，建議 10:30 前先去排', mapUrl: 'https://www.google.com/maps/search/?api=1&query=あつた蓬莱軒+松坂屋店', note: '', visited: false },
+        { id: 'f3', region: '名古屋', name: '世界的山將（世界の山ちゃん）', hours: '17:00–24:00', transit: '地鐵榮站／久屋大通站步行約 4–6 分', price: '¥1,500–¥3,000', recommend: '夢幻手羽先（胡椒辣雞翅）、味噌串炸', booking: '榮商圈分店多，可網路預約或現場候位', mapUrl: 'https://www.google.com/maps/search/?api=1&query=世界の山ちゃん+名古屋+栄', note: '', visited: false },
+        { id: 'f4', region: '名古屋', name: '山本屋本店 味噌烏龍麵', hours: '11:00–21:30', transit: '地鐵榮站或名古屋站 ESCA 地下街步行 3–5 分', price: '¥1,500–¥2,500', recommend: '親子味噌煮込みうどん（加蛋與雞肉）', booking: '現場候位，麵條偏硬有嚼勁是特色', mapUrl: 'https://www.google.com/maps/search/?api=1&query=山本屋本店+名古屋', note: '', visited: false },
+        { id: 'f5', region: '名古屋', name: "Komeda's Coffee 客美多咖啡", hours: '07:00–22:00', transit: '榮商圈、久屋大通周邊步行 3–5 分', price: '¥600–¥1,200', recommend: '11:00 前點飲料送烤吐司＋紅豆泥、冰與火丹麥', booking: '免預約，適合當某天早餐', mapUrl: 'https://www.google.com/maps/search/?api=1&query=コメダ珈琲店+名古屋+栄', note: '', visited: false },
+        // 高山
+        { id: 'f6', region: '高山', name: '味藏天國 飛驒牛燒肉', hours: '11:00–14:30 / 17:00–21:00（週二休）', transit: 'JR 高山站／飯店步行約 5 分鐘', price: '¥4,000–¥7,000', recommend: '味藏盛合拼盤、A5 飛驒牛肋眼', booking: 'JA 飛驒直營超熱門，建議提前預約或 16:30 抽號碼牌', mapUrl: 'https://www.google.com/maps/search/?api=1&query=味蔵天国+高山', note: '', visited: false },
+        { id: 'f7', region: '高山', name: '丸明 飛驒牛燒肉（飛騨高山店）', hours: '11:00–21:00', transit: 'JR 高山站步行約 6 分鐘', price: '¥3,500–¥6,500', recommend: 'A5 飛驒牛大皿拼盤、壽喜燒', booking: '肉舖直營 CP 值高，可現場候位或電話預約', mapUrl: 'https://www.google.com/maps/search/?api=1&query=丸明+飛騨高山店', note: '', visited: false },
+        { id: 'f8', region: '高山', name: '飛驒こって牛 飛驒牛握壽司', hours: '10:00–17:00', transit: '上三之町古街內（JR 高山站步行約 12 分）', price: '¥800–¥1,200', recommend: 'C 餐三貫組合（竹炭鹽、生薑醬油、軍艦）', booking: '免預約，三町古街排隊美食', mapUrl: 'https://www.google.com/maps/search/?api=1&query=飛騨こって牛+高山', note: '', visited: false },
+        { id: 'f9', region: '高山', name: '麵屋しらかわ 高山拉麵', hours: '11:00–14:00 / 21:00–賣完（週二休）', transit: 'JR 高山站步行約 7 分鐘（宮川旁）', price: '¥900–¥1,300', recommend: '中華そば（醬油拉麵＋溏心蛋）', booking: '免預約，人氣排隊名店，湯頭微帶黑胡椒香', mapUrl: 'https://www.google.com/maps/search/?api=1&query=麺屋しらかわ+高山', note: '', visited: false },
+        // 白川鄉
+        { id: 'f10', region: '白川鄉', name: '白川鄉 手打蕎麥麵（そば脇本 / 乃むら）', hours: '11:00–15:00（賣完為止）', transit: '白川鄉巴士總站步行約 8–10 分', price: '¥1,000–¥1,800', recommend: '熱天婦羅蕎麥麵、山菜蕎麥麵', booking: '免預約，建議 11:30 前入店避開團體客', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+そば', note: '', visited: false },
+        { id: 'f11', region: '白川鄉', name: '朴葉味噌料理（いろり / 飛驒牛定食）', hours: '10:30–14:30', transit: '白川鄉巴士總站步行約 3 分鐘', price: '¥1,800–¥3,200', recommend: '飛驒牛朴葉味噌燒定食', booking: '免預約，白川鄉冬季必吃暖胃鄉土料理', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+いろり', note: '', visited: false },
+        { id: 'f12', region: '白川鄉', name: '合掌村 鄉土料理（白水園 / 忠兵衛）', hours: '11:00–15:00', transit: '合掌村主街步行約 10 分鐘', price: '¥1,500–¥2,500', recommend: '山菜定食、烤岩魚、五平餅', booking: '現場候位，部分店家冬季公休請先看營業狀態', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+郷土料理', note: '', visited: false },
+        { id: 'f13', region: '白川鄉', name: '白川鄉 景觀咖啡廳（落人 / 文化喫茶鄉愁）', hours: '10:30–16:30', transit: '和田家步行約 8 分鐘', price: '¥700–¥1,300', recommend: '圍爐裡紅豆湯、手沖咖啡、布丁', booking: '免預約，看雪景喝熱飲超療癒', mapUrl: 'https://www.google.com/maps/search/?api=1&query=白川郷+落人+カフェ', note: '', visited: false },
+      ],
+
+      shopping: [
+        { id: 's1', name: 'Onitsuka Tiger 鬼塚虎', area: '長島 Outlet / 榮商圈', transit: '直達巴士至爵士之夢長島，或地鐵榮站步行 5 分', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Onitsuka+Tiger+名古屋', note: 'Mexico 66 經典款、日本製 NIPPON MADE', bought: false },
+        { id: 's2', name: 'ASICS', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ASICS+ジャズドリーム長島', note: '慢跑鞋、Kayano / Nimbus 系列', bought: false },
+        { id: 's3', name: 'New Balance', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=New+Balance+ジャズドリーム長島', note: '996 / 2002R / 美製系列挖寶', bought: false },
+        { id: 's4', name: 'Nike', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nike+ジャズドリーム長島', note: '運動鞋與冬季機能服飾', bought: false },
+        { id: 's5', name: 'Adidas', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Adidas+ジャズドリーム長島', note: 'Samba / Gazelle 或運動套裝', bought: false },
+        { id: 's6', name: 'The North Face', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=THE+NORTH+FACE+ジャズドリーム長島', note: '日本紫標或防風羽絨外套', bought: false },
+        { id: 's7', name: 'Montbell', area: '榮商圈 / 名古屋站', transit: '地鐵榮站步行 5 分（Lachic 6F 或栄店）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=モンベル+名古屋+栄', note: '輕量羽絨衣、折疊傘、保暖配件（日本價差大）', bought: false },
+        { id: 's8', name: 'COACH', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=COACH+ジャズドリーム長島', note: '皮夾、斜背包，現場常有額外折扣', bought: false },
+        { id: 's9', name: 'BEAMS', area: '長島 Outlet / 榮商圈', transit: '長島 Outlet 或地鐵矢場町站步行 3 分（PARCO）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=BEAMS+ジャズドリーム長島', note: '日系穿搭單品與外套', bought: false },
+        { id: 's10', name: 'Polo Ralph Lauren', area: '長島 Outlet', transit: '名鐵／三重交通直達巴士至長島 Outlet', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Polo+Ralph+Lauren+ジャズドリーム長島', note: '針織毛衣、襯衫、老帽', bought: false },
+        { id: 's11', name: 'Hands ASHIMARU 鞋墊', area: 'JR 高島屋 Hands', transit: 'JR 名古屋站直結（JR 高島屋 5–11F）', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ハンズ名古屋店', note: 'DAY 2 在名古屋站 JR 高島屋 5-11F 尋找', bought: false },
+        { id: 's12', name: '日本藥妝', area: '榮商圈 / 唐吉訶德', transit: '飯店步行約 5 分鐘至榮商圈藥妝＆唐吉訶德', mapUrl: 'https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+栄本店+名古屋', note: '合利他命、EVE、休足時間、護唇膏（記得免稅）', bought: false },
+        { id: 's13', name: '日本零食及伴手禮', area: '機場免稅店 / 高山', transit: '中部國際機場 3F 免稅區＆4F 藍天城', mapUrl: 'https://www.google.com/maps/search/?api=1&query=えびせんべいの里+中部国際空港', note: '坂角總本舖蝦餅、えびせんべいの里、高山味噌', bought: false },
+      ],
+
+      budget: {
+        rate: 0.215,
+        categories: [
+          { id: 'b1', name: '來回機票（兩人）', amountJpy: 0 },
+          { id: 'b2', name: '五晚住宿（兩人）', amountJpy: 0 },
+          { id: 'b3', name: 'JR 飛驒高山三日券', amountJpy: 24740 },
+          { id: 'b4', name: '機場及市區交通', amountJpy: 6000 },
+          { id: 'b5', name: 'Outlet 來回巴士', amountJpy: 5800 },
+          { id: 'b6', name: '六天餐飲（兩人）', amountJpy: 36000 },
+          { id: 'b7', name: '門票及雜費', amountJpy: 5000 },
+          { id: 'b8', name: '購物預算', amountJpy: 0 },
+        ],
+        expenses: [],
+      },
+
+      checklist: [
+        { id: 'c1', text: '來回機票', done: true },
+        { id: 'c2', text: '三間飯店住宿', done: true },
+        { id: 'c3', text: '飛驒高山三日券（1/11–1/13）', done: true },
+        { id: 'c4', text: '去程 JR 指定席（飛驒 83 號 2 號車 10A/10B）', done: true },
+        { id: 'c5', text: '回程 JR 指定席（飛驒 16 號 6 號車 10A/10B）', done: true },
+        { id: 'c6', text: '確認合掌村巴士兌換方式', done: false },
+        { id: 'c7', text: '確認 Outlet 巴士時刻表', done: false },
+        { id: 'c8', text: '預約飛驒牛餐廳（味藏天國 / 丸明）', done: false },
+        { id: 'c9', text: '填寫 Visit Japan Web', done: false },
+        { id: 'c10', text: '購買日本 eSIM', done: false },
+        { id: 'c11', text: '海外高回饋信用卡', done: false },
+        { id: 'c12', text: '日圓現金', done: false },
+        { id: 'c13', text: '護照（確認效期 6 個月以上）', done: false },
+        { id: 'c14', text: '防水防滑鞋（雪地必備）', done: false },
+        { id: 'c15', text: '發熱衣及羽絨外套', done: false },
+        { id: 'c16', text: '手套、圍巾、毛帽', done: false },
+        { id: 'c17', text: '行動電源及充電線', done: false },
+        { id: 'c18', text: '確認托運與手提行李重量', done: false },
+      ],
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LOCALSTORAGE)
+    // =========================================================================
+    let currentTab = 'overview';
+    let currentDay = 'day1';
+    let foodFilter = '全部';
+    let budgetSubTab = 'budget';
+    let incomingSyncData = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    // 確保舊版儲存資料或同步資料自動補齊 overview 結構
+    function ensureOverviewState(state) {
+      const def = cloneDefaultState().overview;
+      if (!state.overview) {
+        state.overview = def;
+      } else {
+        state.overview.hero = Object.assign({}, def.hero, state.overview.hero || {});
+        if (typeof state.overview.passPeriod !== 'string') state.overview.passPeriod = def.passPeriod;
+        if (!Array.isArray(state.overview.tickets)) state.overview.tickets = def.tickets;
+        if (!Array.isArray(state.overview.hotels)) state.overview.hotels = def.hotels;
+        if (!Array.isArray(state.overview.transitPasses)) state.overview.transitPasses = def.transitPasses;
+        if (typeof state.overview.transitNote !== 'string') state.overview.transitNote = def.transitNote;
+      }
+      return state;
+    }
+
+    function escAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.itinerary || !parsed.budget || !parsed.checklist) {
+          return cloneDefaultState();
+        }
+        return ensureOverviewState(parsed);
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    let cloudPushTimer = null;
+    let isSyncingCloud = false;
+
+    function getCloudUrl() {
+      return (CLOUD_SYNC_URL || '').trim() || (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+    }
+
+    function setSyncStatus(type, text) {
+      const el = document.getElementById('syncStatusIndicator');
+      const pullBtn = document.getElementById('quickPullBtn');
+      if (pullBtn) {
+        if (getCloudUrl()) {
+          pullBtn.classList.remove('hidden');
+          pullBtn.classList.add('flex');
+        } else {
+          pullBtn.classList.add('hidden');
+          pullBtn.classList.remove('flex');
+        }
+      }
+      if (!el) return;
+      if (type === 'syncing') {
+        el.className = 'inline-flex items-center gap-1 text-hinoki-300';
+        el.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[10px]"></i>${text}`;
+      } else if (type === 'synced') {
+        el.className = 'inline-flex items-center gap-1 text-emerald-300';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${text}`;
+      } else if (type === 'error') {
+        el.className = 'inline-flex items-center gap-1 text-amber-300';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${text}`;
+      } else {
+        el.className = 'inline-flex items-center gap-1 text-indigoSnow-200';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${text}`;
+      }
+    }
+
+    function formatTimeHHMM(ts) {
+      const d = new Date(ts || Date.now());
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function pullFromCloud(silent = false) {
+      const url = getCloudUrl();
+      if (!url) {
+        setSyncStatus('local', '本機模式（未綁定雲端）');
+        return;
+      }
+      if (isSyncingCloud) return;
+      isSyncingCloud = true;
+      setSyncStatus('syncing', '讀取雲端中...');
+      try {
+        const fetchUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const res = await fetch(fetchUrl, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+        if (json && json.ok) {
+          if (json.data && json.data.itinerary && json.data.budget && json.data.checklist) {
+            appState = ensureOverviewState(json.data);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            if (json.updatedAt) localStorage.setItem(CLOUD_UPDATED_KEY, String(json.updatedAt));
+            renderCurrentTab();
+            setSyncStatus('synced', `雲端已同步 ${formatTimeHHMM(json.updatedAt)}`);
+            if (!silent) showToast('已從 Google 試算表同步最新進度！');
+          } else {
+            // 雲端試算表目前是空的，自動將現有資料初始化上傳
+            isSyncingCloud = false;
+            await pushToCloud(silent);
+            return;
+          }
+        } else {
+          throw new Error('Invalid response');
+        }
+      } catch (e) {
+        setSyncStatus('error', '離線／雲端未連上');
+        if (!silent) showToast('雲端讀取失敗，目前顯示本機資料', 'fa-triangle-exclamation text-amber-400');
+      } finally {
+        isSyncingCloud = false;
+      }
+    }
+
+    async function pushToCloud(silent = true) {
+      const url = getCloudUrl();
+      if (!url) return;
+      setSyncStatus('syncing', '上傳雲端中...');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ data: appState, updatedAt: Date.now() }),
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          if (json.updatedAt) localStorage.setItem(CLOUD_UPDATED_KEY, String(json.updatedAt));
+          setSyncStatus('synced', `已自動同步 ${formatTimeHHMM(json.updatedAt)}`);
+          if (!silent) showToast('已成功上傳至 Google 試算表！');
+        } else {
+          throw new Error('Push failed');
+        }
+      } catch (e) {
+        setSyncStatus('error', '上傳失敗（已存本機）');
+        if (!silent) showToast('雲端上傳失敗，請確認試算表權限', 'fa-triangle-exclamation text-amber-400');
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!getCloudUrl()) return;
+      clearTimeout(cloudPushTimer);
+      setSyncStatus('syncing', '準備同步...');
+      cloudPushTimer = setTimeout(() => {
+        pushToCloud(true);
+      }, 700);
+    }
+
+    function saveState(skipCloud = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('本機儲存空間不足', 'fa-triangle-exclamation text-amber-400');
+      }
+      renderCurrentTab();
+      if (!skipCloud) scheduleCloudPush();
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS (MODAL & TOAST & CLIPBOARD)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message, iconClass = 'fa-circle-check text-emerald-400') {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMsg');
+      msg.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // =========================================================================
+    // 4. PARTNER SYNC (URL HASH & JSON)
+    // =========================================================================
+    function encodeSyncState(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSyncState(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    function openSyncModal() {
+      const currentUrl = getCloudUrl();
+      const isHardcoded = Boolean((CLOUD_SYNC_URL || '').trim());
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif font-bold text-lg text-indigoSnow-900">雲端自動同步設定</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Google Sheets Cloud Sync Section -->
+        <div class="p-3.5 rounded-2xl bg-hinoki-50 border border-hinoki-200 mb-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigoSnow-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-table text-emerald-600"></i> Google 試算表自動同步
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${currentUrl ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600'}">
+              ${currentUrl ? '已綁定' : '未設定'}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            綁定後，您與旅伴修改任何行程、記帳或清單都會<strong>自動同步</strong>，免互傳連結！
+          </p>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Google Apps Script 部署網址</label>
+            <input id="cloudUrlInput" type="url" value="${escAttr(currentUrl)}" ${isHardcoded ? 'readonly' : ''} placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 bg-white border border-hinoki-200 rounded-xl text-xs font-mono ${isHardcoded ? 'text-slate-500 bg-slate-50' : ''}" />
+            ${isHardcoded ? '<div class="text-[10px] text-emerald-700 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>此網址已內建於網頁程式碼中，所有旅伴開啟皆會自動連線。</div>' : ''}
+          </div>
+          <div class="flex gap-2">
+            ${!isHardcoded ? `<button onclick="saveCloudUrlFromModal()" class="flex-1 py-2 bg-indigoSnow-800 hover:bg-indigoSnow-900 text-white rounded-xl text-xs font-semibold">儲存並連線</button>` : ''}
+            ${currentUrl ? `
+              <button onclick="pullFromCloud(false); closeModal();" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold">
+                <i class="fa-solid fa-cloud-arrow-down mr-1"></i>立即拉取
+              </button>
+              <button onclick="pushToCloud(false); closeModal();" class="flex-1 py-2 bg-hinoki-500 hover:bg-hinoki-600 text-white rounded-xl text-xs font-semibold">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i>強制上傳
+              </button>
+            ` : ''}
+          </div>
+          <button onclick="copyGasScript()" class="w-full py-2 bg-white hover:bg-indigoSnow-50 text-indigoSnow-800 border border-indigoSnow-200 rounded-xl text-[11px] font-semibold">
+            <i class="fa-regular fa-copy mr-1"></i>一鍵複製 Google Apps Script 程式碼
+          </button>
+        </div>
+
+        <!-- Fallback Manual Sync Section -->
+        <details class="group border border-slate-200 rounded-2xl p-3">
+          <summary class="text-xs font-semibold text-slate-600 cursor-pointer list-none flex items-center justify-between">
+            <span>備用：手動連結 / JSON 同步與還原</span>
+            <i class="fa-solid fa-chevron-down text-[10px] group-open:rotate-180 transition"></i>
+          </summary>
+          <div class="space-y-2.5 mt-3 pt-3 border-t border-slate-100">
+            <button onclick="copySyncLink()" class="w-full py-2.5 px-4 bg-indigoSnow-50 hover:bg-indigoSnow-100 text-indigoSnow-900 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-link"></i> 複製進度分享連結
+            </button>
+            <div class="flex gap-2">
+              <button onclick="copySyncJson()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-medium">
+                <i class="fa-regular fa-copy mr-1"></i>複製同步碼
+              </button>
+              <button onclick="resetToDefault()" class="py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-medium">
+                還原預設
+              </button>
+            </div>
+            <textarea id="importJsonInput" rows="2" placeholder="貼上 JSON 同步碼..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono"></textarea>
+            <button onclick="importSyncJson()" class="w-full py-2 bg-indigoSnow-800 text-white rounded-xl text-xs font-semibold">
+              匯入同步碼
+            </button>
+          </div>
+        </details>
+      `);
+    }
+
+    function saveCloudUrlFromModal() {
+      const val = (document.getElementById('cloudUrlInput').value || '').trim();
+      if (!val) {
+        localStorage.removeItem(CLOUD_URL_KEY);
+        setSyncStatus('local', '本機模式（未綁定雲端）');
+        closeModal();
+        showToast('已取消雲端綁定');
+        return;
+      }
+      if (!val.startsWith('https://script.google.com/')) {
+        return showToast('請貼上正確的 Google Apps Script 網址', 'fa-circle-exclamation text-amber-400');
+      }
+      localStorage.setItem(CLOUD_URL_KEY, val);
+      closeModal();
+      pullFromCloud(false);
+    }
+
+    function copyGasScript() {
+      if (copyTextToClipboard(GAS_SCRIPT_TEMPLATE)) {
+        showToast('已複製 Apps Script 程式碼！');
+      } else {
+        showToast('複製失敗', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function copySyncLink() {
+      try {
+        const encoded = encodeSyncState(appState);
+        const baseUrl = window.location.href.split('#')[0];
+        const shareUrl = `${baseUrl}#sync=${encoded}`;
+        if (copyTextToClipboard(shareUrl)) {
+          showToast('已複製最新進度分享連結！');
+        } else {
+          showToast('複製失敗，請改用同步碼', 'fa-circle-exclamation text-amber-400');
+        }
+      } catch (e) {
+        showToast('產生連結失敗', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function copySyncJson() {
+      if (copyTextToClipboard(JSON.stringify(appState))) {
+        showToast('已複製 JSON 同步碼！');
+      } else {
+        showToast('複製失敗', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function importSyncJson() {
+      const raw = (document.getElementById('importJsonInput').value || '').trim();
+      if (!raw) return showToast('請先貼上同步碼', 'fa-circle-exclamation text-amber-400');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.itinerary || !parsed.budget || !parsed.checklist) throw new Error('invalid');
+        appState = ensureOverviewState(parsed);
+        closeModal();
+        saveState();
+        showToast('已成功匯入旅伴進度！');
+      } catch (e) {
+        showToast('同步碼格式不正確', 'fa-circle-exclamation text-amber-400');
+      }
+    }
+
+    function resetToDefault() {
+      appState = cloneDefaultState();
+      closeModal();
+      saveState();
+      showToast('已還原為預設行程與清單');
+    }
+
+    function checkIncomingSyncHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#sync=')) return;
+      try {
+        const payload = hash.slice(6);
+        const decoded = decodeSyncState(payload);
+        if (decoded && decoded.itinerary && decoded.budget && decoded.checklist) {
+          incomingSyncData = decoded;
+          document.getElementById('syncBanner').classList.remove('hidden');
+        }
+      } catch (e) {
+        // Ignore malformed sync hash
+      }
+    }
+
+    function applyIncomingSync() {
+      if (!incomingSyncData) return;
+      appState = ensureOverviewState(incomingSyncData);
+      incomingSyncData = null;
+      document.getElementById('syncBanner').classList.add('hidden');
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      saveState();
+      showToast('已匯入旅伴分享的最新進度！');
+    }
+
+    function dismissIncomingSync() {
+      incomingSyncData = null;
+      document.getElementById('syncBanner').classList.add('hidden');
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & TAB RENDERERS
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-indigoSnow-900', active);
+        btn.classList.toggle('bg-hinoki-50', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentTab() {
+      const main = document.getElementById('appMain');
+      if (currentTab === 'overview') main.innerHTML = renderOverview();
+      else if (currentTab === 'itinerary') main.innerHTML = renderItinerary();
+      else if (currentTab === 'food') main.innerHTML = renderFood();
+      else if (currentTab === 'shopping') main.innerHTML = renderShopping();
+      else if (currentTab === 'budget') main.innerHTML = renderBudgetAndChecklist();
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 1: OVERVIEW & TRANSIT (FULLY EDITABLE)
+    // -------------------------------------------------------------------------
+    function renderOverview() {
+      const ov = appState.overview;
+      const hero = ov.hero;
+      const checkDone = appState.checklist.filter(c => c.done).length;
+      const checkTotal = appState.checklist.length;
+      const allItin = Object.values(appState.itinerary).flat();
+      const itinDone = allItin.filter(i => i.done).length;
+
+      return `
+        <!-- Hero Card -->
+        <section class="winter-hero text-white rounded-3xl p-5 shadow-lg mb-5 border border-hinoki-500/30 relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-hinoki-500/20 border border-hinoki-400/40 text-hinoki-300 text-[11px] font-medium">
+                <i class="fa-regular fa-snowflake"></i> ${hero.badge}
+              </div>
+              <button onclick="openEditHeroModal()" class="shrink-0 w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-indigoSnow-100 flex items-center justify-center transition" title="編輯旅遊基本資訊">
+                <i class="fa-regular fa-pen-to-square text-xs"></i>
+              </button>
+            </div>
+            <h2 class="font-serif font-bold text-xl sm:text-2xl tracking-wide mb-1">${hero.title}</h2>
+            <p class="text-xs text-indigoSnow-200 mb-4">${hero.subtitle}</p>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-white/10 rounded-2xl p-2.5">
+                <div class="text-[10px] text-indigoSnow-200">去程抵達</div>
+                <div class="font-mono font-bold text-sm text-hinoki-300">${hero.outbound}</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-2.5">
+                <div class="text-[10px] text-indigoSnow-200">回程起飛</div>
+                <div class="font-mono font-bold text-sm text-hinoki-300">${hero.inbound}</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-2.5 cursor-pointer hover:bg-white/15 transition" onclick="switchTab('budget'); setBudgetSubTab('checklist');">
+                <div class="text-[10px] text-indigoSnow-200">行前清單</div>
+                <div class="font-mono font-bold text-sm text-emerald-300">${checkDone} / ${checkTotal}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Confirmed JR Hida Express Ticket Cards -->
+        <section class="mb-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-serif font-bold text-base text-indigoSnow-900 flex items-center gap-2">
+              <i class="fa-solid fa-ticket text-hinoki-500"></i> 交通票券＆已預訂指定席
+            </h3>
+            <button onclick="openTicketModal()" class="px-2.5 py-1 bg-hinoki-500 hover:bg-hinoki-600 text-white text-[11px] font-medium rounded-lg shadow-sm transition">
+              <i class="fa-solid fa-plus mr-1"></i>新增車票
+            </button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigoSnow-100 space-y-3">
+            <div class="flex items-center justify-between text-xs pb-2.5 border-b border-slate-100 gap-2">
+              <span class="font-semibold text-indigoSnow-900">周遊券使用期間</span>
+              <button onclick="openEditPassPeriodModal()" class="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full transition">
+                <span>${ov.passPeriod}</span>
+                <i class="fa-regular fa-pen-to-square text-[10px]"></i>
+              </button>
+            </div>
+            ${ov.tickets.length === 0 ? '<div class="text-center text-xs text-slate-400 py-3">尚未新增車票，點擊右上角「新增車票」建立</div>' : ''}
+            ${ov.tickets.map(tk => {
+              const badgeCls = tk.status === '已訂位'
+                ? 'bg-emerald-500 text-white'
+                : tk.status === '待確認'
+                ? 'bg-amber-500 text-white'
+                : 'bg-sky-500 text-white';
+              return `
+                <div class="p-3 rounded-xl bg-indigoSnow-50 border border-indigoSnow-100">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-bold text-indigoSnow-900">${tk.title}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${tk.status ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${tk.status}</span>` : ''}
+                      <button onclick="openTicketModal('${tk.id}')" class="w-6 h-6 rounded-lg text-slate-400 hover:text-indigoSnow-800 hover:bg-white flex items-center justify-center transition">
+                        <i class="fa-regular fa-pen-to-square text-[11px]"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="text-xs font-mono text-hinoki-700 font-semibold">${tk.route}</div>
+                  ${tk.seat ? `<div class="text-[11px] text-slate-600 mt-0.5">${tk.seat}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+            <div class="text-[11px] text-slate-500 flex items-center justify-between pt-1">
+              <span>已完成行程項目：${itinDone} / ${allItin.length}</span>
+              <button onclick="switchTab('itinerary')" class="text-hinoki-700 font-semibold hover:underline">查看每日行程 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hotels -->
+        <section class="mb-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-serif font-bold text-base text-indigoSnow-900 flex items-center gap-2">
+              <i class="fa-solid fa-hotel text-hinoki-500"></i> 住宿資訊
+            </h3>
+            <button onclick="openHotelModal()" class="px-2.5 py-1 bg-hinoki-500 hover:bg-hinoki-600 text-white text-[11px] font-medium rounded-lg shadow-sm transition">
+              <i class="fa-solid fa-plus mr-1"></i>新增住宿
+            </button>
+          </div>
+          <div class="space-y-2.5">
+            ${ov.hotels.length === 0 ? '<div class="text-center text-xs text-slate-400 py-5 bg-white rounded-2xl border border-dashed border-slate-200">尚無住宿資訊</div>' : ''}
+            ${ov.hotels.map(h => `
+              <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-mono font-bold text-hinoki-600">${h.dates}</div>
+                  <div class="font-bold text-sm text-indigoSnow-900">${h.name}</div>
+                  ${h.transit ? `<div class="text-[11px] text-sky-700 mt-1"><i class="fa-solid fa-route mr-1"></i>交通：${h.transit}</div>` : ''}
+                  ${h.note ? `<div class="text-xs text-slate-500 mt-0.5">${h.note}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${h.mapUrl ? `
+                    <a href="${h.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs text-hinoki-700 font-semibold px-2.5 py-1.5 rounded-xl bg-hinoki-50 border border-hinoki-200 hover:bg-hinoki-100">
+                      <i class="fa-solid fa-map-location-dot"></i>地圖
+                    </a>
+                  ` : ''}
+                  <button onclick="openHotelModal('${h.id}')" class="w-8 h-8 rounded-xl text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center transition">
+                    <i class="fa-regular fa-pen-to-square text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Nagoya City Transit Pass Quick Table -->
+        <section class="mb-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-serif font-bold text-base text-indigoSnow-900 flex items-center gap-2">
+              <i class="fa-solid fa-train-subway text-hinoki-500"></i> 市區交通票券速查表
+            </h3>
+            <button onclick="openTransitPassModal()" class="px-2.5 py-1 bg-hinoki-500 hover:bg-hinoki-600 text-white text-[11px] font-medium rounded-lg shadow-sm transition">
+              <i class="fa-solid fa-plus mr-1"></i>新增票券
+            </button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigoSnow-100 text-xs space-y-2.5">
+            ${ov.transitPasses.length === 0 ? '<div class="text-center text-xs text-slate-400 py-3">尚無票券資料</div>' : ''}
+            ${ov.transitPasses.map(tp => `
+              <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-indigoSnow-900">${tp.name}</div>
+                  ${tp.desc ? `<div class="text-[11px] text-slate-500 mt-0.5">${tp.desc}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded">${tp.price}</span>
+                  <button onclick="openTransitPassModal('${tp.id}')" class="w-6 h-6 rounded-lg text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center transition">
+                    <i class="fa-regular fa-pen-to-square text-[11px]"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+            <div class="text-[11px] text-slate-500 bg-indigoSnow-50 p-2.5 rounded-xl leading-relaxed flex items-start justify-between gap-2">
+              <div>
+                <i class="fa-solid fa-circle-info text-indigoSnow-700 mr-1"></i>
+                <strong class="text-indigoSnow-900">備註：</strong>${ov.transitNote || '點擊右側按鈕新增交通提醒'}
+              </div>
+              <button onclick="openEditTransitNoteModal()" class="shrink-0 w-6 h-6 rounded-lg text-slate-400 hover:text-indigoSnow-800 hover:bg-white flex items-center justify-center transition">
+                <i class="fa-regular fa-pen-to-square text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Overview Edit Modals ---
+    function openEditHeroModal() {
+      const h = appState.overview.hero;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯旅遊基本資訊</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">上方標籤</label>
+            <input id="ovBadge" type="text" value="${escAttr(h.badge)}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">主標題</label>
+            <input id="ovTitle" type="text" value="${escAttr(h.title)}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">副標題（日期與人數）</label>
+            <input id="ovSub" type="text" value="${escAttr(h.subtitle)}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">去程抵達</label>
+              <input id="ovOut" type="text" value="${escAttr(h.outbound)}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">回程起飛</label>
+              <input id="ovIn" type="text" value="${escAttr(h.inbound)}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveEditHero()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditHero() {
+      const h = appState.overview.hero;
+      h.badge = document.getElementById('ovBadge').value.trim();
+      h.title = document.getElementById('ovTitle').value.trim() || h.title;
+      h.subtitle = document.getElementById('ovSub').value.trim();
+      h.outbound = document.getElementById('ovOut').value.trim();
+      h.inbound = document.getElementById('ovIn').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新旅遊基本資訊');
+    }
+
+    function openEditPassPeriodModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯周遊券使用期間</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">使用期間</label>
+            <input id="ovPassPeriod" type="text" value="${escAttr(appState.overview.passPeriod)}" placeholder="例如：1/11（一）– 1/13（三）" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveEditPassPeriod()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditPassPeriod() {
+      appState.overview.passPeriod = document.getElementById('ovPassPeriod').value.trim() || '未設定';
+      closeModal();
+      saveState();
+      showToast('已更新使用期間');
+    }
+
+    function openTicketModal(id = '') {
+      const tk = id ? appState.overview.tickets.find(t => t.id === id) : null;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">${tk ? '編輯車票資訊' : '新增車票資訊'}</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">班次標題</label>
+            <input id="tkTitle" type="text" value="${escAttr(tk ? tk.title : '')}" placeholder="例如：去程｜1/11（一）特急飛驒 83 號" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">訂位狀態</label>
+            <select id="tkStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="已訂位" ${tk && tk.status === '已訂位' ? 'selected' : ''}>已訂位</option>
+              <option value="待確認" ${tk && tk.status === '待確認' ? 'selected' : ''}>待確認</option>
+              <option value="自由席" ${tk && tk.status === '自由席' ? 'selected' : ''}>自由席</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">時間與路線</label>
+            <input id="tkRoute" type="text" value="${escAttr(tk ? tk.route : '')}" placeholder="例如：13:38 名古屋 → 16:24 高山" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">車廂與座位備註</label>
+            <input id="tkSeat" type="text" value="${escAttr(tk ? tk.seat : '')}" placeholder="例如：普通禁菸指定席｜2 號車 10A、10B" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            ${tk ? `<button onclick="deleteTicket('${tk.id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>` : `<button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>`}
+            <button onclick="saveTicket('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveTicket(id) {
+      const title = document.getElementById('tkTitle').value.trim();
+      if (!title) return showToast('請輸入班次標題', 'fa-circle-exclamation text-amber-400');
+      const data = {
+        title,
+        status: document.getElementById('tkStatus').value,
+        route: document.getElementById('tkRoute').value.trim(),
+        seat: document.getElementById('tkSeat').value.trim(),
+      };
+      if (id) {
+        const tk = appState.overview.tickets.find(t => t.id === id);
+        if (tk) Object.assign(tk, data);
+      } else {
+        appState.overview.tickets.push(Object.assign({ id: 'tk-' + Date.now() }, data));
+      }
+      closeModal();
+      saveState();
+      showToast(id ? '已更新車票資訊' : '已新增車票');
+    }
+
+    function deleteTicket(id) {
+      appState.overview.tickets = appState.overview.tickets.filter(t => t.id !== id);
+      closeModal();
+      saveState();
+      showToast('已刪除車票');
+    }
+
+    function openHotelModal(id = '') {
+      const h = id ? appState.overview.hotels.find(x => x.id === id) : null;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">${h ? '編輯住宿資訊' : '新增住宿資訊'}</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">入住日期與晚數</label>
+            <input id="hDates" type="text" value="${escAttr(h ? h.dates : '')}" placeholder="例如：1/13 – 1/14（2 晚）" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">飯店名稱</label>
+            <input id="hName" type="text" value="${escAttr(h ? h.name : '')}" placeholder="輸入飯店名稱" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">交通方式</label>
+            <input id="hTransit" type="text" value="${escAttr(h ? h.transit : '')}" placeholder="例如：地鐵久屋大通站步行 2 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="hMapUrl" type="url" value="${escAttr(h ? h.mapUrl : '')}" placeholder="留空自動以飯店名稱產生搜尋連結" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">備註（訂房代號、早餐等）</label>
+            <textarea id="hNote" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${h ? (h.note || '') : ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            ${h ? `<button onclick="deleteHotel('${h.id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>` : `<button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>`}
+            <button onclick="saveHotel('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveHotel(id) {
+      const name = document.getElementById('hName').value.trim();
+      if (!name) return showToast('請輸入飯店名稱', 'fa-circle-exclamation text-amber-400');
+      const rawMap = document.getElementById('hMapUrl').value.trim();
+      const data = {
+        dates: document.getElementById('hDates').value.trim(),
+        name,
+        transit: document.getElementById('hTransit').value.trim(),
+        note: document.getElementById('hNote').value.trim(),
+        mapUrl: rawMap || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
+      };
+      if (id) {
+        const h = appState.overview.hotels.find(x => x.id === id);
+        if (h) Object.assign(h, data);
+      } else {
+        appState.overview.hotels.push(Object.assign({ id: 'h-' + Date.now() }, data));
+      }
+      closeModal();
+      saveState();
+      showToast(id ? '已更新住宿資訊' : '已新增住宿資訊');
+    }
+
+    function deleteHotel(id) {
+      appState.overview.hotels = appState.overview.hotels.filter(x => x.id !== id);
+      closeModal();
+      saveState();
+      showToast('已刪除住宿資訊');
+    }
+
+    function openTransitPassModal(id = '') {
+      const tp = id ? appState.overview.transitPasses.find(x => x.id === id) : null;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">${tp ? '編輯交通票券' : '新增交通票券'}</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">票券名稱</label>
+            <input id="tpName" type="text" value="${escAttr(tp ? tp.name : '')}" placeholder="例如：地下鐵全線 24 小時券" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">票價</label>
+            <input id="tpPrice" type="text" value="${escAttr(tp ? tp.price : '')}" placeholder="例如：¥760" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">適用範圍與說明</label>
+            <textarea id="tpDesc" rows="2" placeholder="適用路線、日期限制等" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${tp ? (tp.desc || '') : ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            ${tp ? `<button onclick="deleteTransitPass('${tp.id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>` : `<button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>`}
+            <button onclick="saveTransitPass('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveTransitPass(id) {
+      const name = document.getElementById('tpName').value.trim();
+      if (!name) return showToast('請輸入票券名稱', 'fa-circle-exclamation text-amber-400');
+      const data = {
+        name,
+        price: document.getElementById('tpPrice').value.trim() || '依現場',
+        desc: document.getElementById('tpDesc').value.trim(),
+      };
+      if (id) {
+        const tp = appState.overview.transitPasses.find(x => x.id === id);
+        if (tp) Object.assign(tp, data);
+      } else {
+        appState.overview.transitPasses.push(Object.assign({ id: 'tp-' + Date.now() }, data));
+      }
+      closeModal();
+      saveState();
+      showToast(id ? '已更新票券資訊' : '已新增票券');
+    }
+
+    function deleteTransitPass(id) {
+      appState.overview.transitPasses = appState.overview.transitPasses.filter(x => x.id !== id);
+      closeModal();
+      saveState();
+      showToast('已刪除票券');
+    }
+
+    function openEditTransitNoteModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯交通票券備註</h3>
+        <div class="space-y-3">
+          <textarea id="ovTransitNote" rows="4" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${appState.overview.transitNote || ''}</textarea>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveEditTransitNote()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditTransitNote() {
+      appState.overview.transitNote = document.getElementById('ovTransitNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新交通備註');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 2: DAILY ITINERARY (DAY 1 - DAY 6)
+    // -------------------------------------------------------------------------
+    const DAY_META = [
+      { key: 'day1', label: 'DAY 1', date: '1/10 (日)', sub: '抵達中部國際機場' },
+      { key: 'day2', label: 'DAY 2', date: '1/11 (一)', sub: '名古屋 → 飛驒高山' },
+      { key: 'day3', label: 'DAY 3', date: '1/12 (二)', sub: '白川鄉合掌村一日遊' },
+      { key: 'day4', label: 'DAY 4', date: '1/13 (三)', sub: '高山古街 → 名古屋' },
+      { key: 'day5', label: 'DAY 5', date: '1/14 (四)', sub: '長島 Outlet 購物日' },
+      { key: 'day6', label: 'DAY 6', date: '1/15 (五)', sub: '名古屋市區 → 返台' },
+    ];
+
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      renderCurrentTab();
+    }
+
+    function renderItinerary() {
+      const meta = DAY_META.find(d => d.key === currentDay);
+      const items = appState.itinerary[currentDay] || [];
+
+      const statusBadge = (s) => {
+        if (s === 'booked') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">已預訂</span>';
+        if (s === 'pending') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 text-amber-800 border border-amber-200">待確認/預約</span>';
+        if (s === 'transit') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-200">交通</span>';
+        return '';
+      };
+
+      let specialCard = '';
+      if (currentDay === 'day3') {
+        specialCard = `
+          <div class="winter-hero text-white rounded-2xl p-4 mb-4 shadow-md border border-hinoki-500/30">
+            <div class="flex items-center gap-2 text-hinoki-300 font-serif font-bold text-sm mb-2">
+              <i class="fa-solid fa-bus"></i> 白川鄉雪季巴士兌換＆備用班次提醒
+            </div>
+            <ul class="text-xs text-indigoSnow-100 space-y-1.5 leading-relaxed">
+              <li>• <strong class="text-white">兌換規則：</strong>JR 三日券僅適用<strong class="text-hinoki-200">非預約制自由席</strong>，請於濃飛巴士中心櫃檯兌換車票，在 4 號乘車處排隊。</li>
+              <li>• <strong class="text-white">去程備用（非預約）：</strong>10:50、11:50（預計搭 08:50）。</li>
+              <li>• <strong class="text-white">回程備用（非預約）：</strong>13:15、17:30 末班（預計搭 15:15）。</li>
+              <li>• <strong class="text-amber-300">雪季注意：</strong>降雪易延誤且人多，建議提早 30–40 分鐘排隊。</li>
+            </ul>
+          </div>
+        `;
+      } else if (currentDay === 'day5') {
+        specialCard = `
+          <div class="winter-hero text-white rounded-2xl p-4 mb-4 shadow-md border border-hinoki-500/30">
+            <div class="flex items-center gap-2 text-hinoki-300 font-serif font-bold text-sm mb-2">
+              <i class="fa-solid fa-bus-simple"></i> 長島 Outlet 高速巴士攻略
+            </div>
+            <ul class="text-xs text-indigoSnow-100 space-y-1.5 leading-relaxed">
+              <li>• <strong class="text-hinoki-200">名鐵巴士中心：</strong>4 樓 22 號月台直達車，車程約 50 分鐘，單程 ¥1,500（3F 窗口可買來回票 ¥2,900），免預約可刷 IC 卡。</li>
+              <li>• <strong class="text-white">榮 綠洲 21（離飯店更近）：</strong>10 號乘車處三重交通直達車，08:15 / 09:00 / 10:00 發車，回程 18:05 / 19:05。</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Horizontal Day Selector -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 -mx-1 px-1">
+          ${DAY_META.map(d => {
+            const active = d.key === currentDay;
+            return `
+              <button onclick="selectDay('${d.key}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-left transition border ${
+                active
+                  ? 'bg-indigoSnow-800 text-white border-indigoSnow-800 shadow-md'
+                  : 'bg-white text-indigoSnow-800 border-indigoSnow-100 hover:border-hinoki-400'
+              }">
+                <div class="text-[10px] font-bold ${active ? 'text-hinoki-300' : 'text-hinoki-600'}">${d.label}</div>
+                <div class="text-xs font-semibold whitespace-nowrap">${d.date}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Day Header -->
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-indigoSnow-900">${meta.label}｜${meta.date}</h2>
+            <p class="text-xs text-slate-500">${meta.sub}</p>
+          </div>
+          <button onclick="openAddItineraryModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-plus mr-1"></i>新增行程
+          </button>
+        </div>
+
+        ${specialCard}
+
+        <!-- Timeline List -->
+        <div class="space-y-2.5">
+          ${items.map(item => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${item.done ? 'border-emerald-200 bg-emerald-50/30' : 'border-indigoSnow-100'} flex items-start gap-3 transition">
+              <button onclick="toggleItineraryDone('${item.id}')" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+                item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-hinoki-500'
+              }">
+                ${item.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-mono font-bold text-hinoki-700 bg-hinoki-50 px-2 py-0.5 rounded-md">${item.time}</span>
+                  ${statusBadge(item.status)}
+                </div>
+                <div class="font-semibold text-sm ${item.done ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${item.title}</div>
+                ${item.transit ? `<div class="mt-1.5 inline-flex items-start gap-1.5 text-[11px] text-sky-800 bg-sky-50/90 border border-sky-100 px-2.5 py-1 rounded-xl leading-snug"><i class="fa-solid fa-route text-sky-500 mt-0.5 shrink-0"></i><span>${item.transit}</span></div>` : ''}
+                ${item.note ? `<div class="text-xs text-slate-500 mt-1.5 leading-relaxed">${item.note}</div>` : ''}
+                ${item.mapUrl ? `
+                  <div class="mt-2">
+                    <a href="${item.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-hinoki-700 bg-hinoki-50 hover:bg-hinoki-100 border border-hinoki-200 px-2.5 py-1 rounded-lg transition">
+                      <i class="fa-solid fa-map-location-dot"></i> 開啟 Google Maps
+                    </a>
+                  </div>
+                ` : ''}
+              </div>
+              <button onclick="openEditItineraryModal('${item.id}')" class="shrink-0 w-8 h-8 rounded-xl text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center transition">
+                <i class="fa-regular fa-pen-to-square text-sm"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleItineraryDone(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function openAddItineraryModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增行程（${currentDay.toUpperCase()}）</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">時間</label>
+            <input id="itTime" type="text" placeholder="例如：14:30" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">行程標題</label>
+            <input id="itTitle" type="text" placeholder="輸入景點或活動名稱" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">狀態標籤</label>
+            <select id="itStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="normal">一般行程</option>
+              <option value="booked">已預訂</option>
+              <option value="pending">待確認/預約</option>
+              <option value="transit">交通</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">交通方式</label>
+            <input id="itTransit" type="text" placeholder="例如：地鐵東山線榮站步行 5 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="itMapUrl" type="url" placeholder="貼上 Google Maps 網址（留空自動以標題產生）" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">備註</label>
+            <textarea id="itNote" rows="2" placeholder="輸入提醒或筆記" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewItinerary()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewItinerary() {
+      const time = document.getElementById('itTime').value.trim() || '彈性';
+      const title = document.getElementById('itTitle').value.trim();
+      const status = document.getElementById('itStatus').value;
+      const transit = document.getElementById('itTransit').value.trim();
+      const rawMapUrl = document.getElementById('itMapUrl').value.trim();
+      const note = document.getElementById('itNote').value.trim();
+      if (!title) return showToast('請輸入行程標題', 'fa-circle-exclamation text-amber-400');
+      const mapUrl = rawMapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title)}`;
+      appState.itinerary[currentDay].push({ id: 'it-' + Date.now(), time, title, status, transit, mapUrl, note, done: false });
+      closeModal();
+      saveState();
+      showToast('已新增行程');
+    }
+
+    function openEditItineraryModal(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (!item) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯行程</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">時間</label>
+            <input id="editItTime" type="text" value="${item.time || ''}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">標題</label>
+            <input id="editItTitle" type="text" value="${item.title || ''}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">交通方式</label>
+            <input id="editItTransit" type="text" value="${item.transit || ''}" placeholder="例如：地鐵名城線步行 5 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="editItMapUrl" type="url" value="${item.mapUrl || ''}" placeholder="https://maps.google.com/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">備註</label>
+            <textarea id="editItNote" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${item.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteItinerary('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditItinerary('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">更新儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditItinerary(id) {
+      const item = appState.itinerary[currentDay].find(i => i.id === id);
+      if (!item) return;
+      item.time = document.getElementById('editItTime').value.trim();
+      item.title = document.getElementById('editItTitle').value.trim();
+      item.transit = document.getElementById('editItTransit').value.trim();
+      item.mapUrl = document.getElementById('editItMapUrl').value.trim();
+      item.note = document.getElementById('editItNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新行程');
+    }
+
+    function deleteItinerary(id) {
+      appState.itinerary[currentDay] = appState.itinerary[currentDay].filter(i => i.id !== id);
+      closeModal();
+      saveState();
+      showToast('已刪除行程');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 3: FOOD COLLECTION
+    // -------------------------------------------------------------------------
+    function setFoodFilter(region) {
+      foodFilter = region;
+      renderCurrentTab();
+    }
+
+    function renderFood() {
+      const regions = ['全部', '名古屋', '高山', '白川鄉'];
+      const filtered = foodFilter === '全部' ? appState.foods : appState.foods.filter(f => f.region === foodFilter);
+
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif font-bold text-lg text-indigoSnow-900">美食收藏清單</h2>
+          <button onclick="openAddFoodModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i>新增餐廳
+          </button>
+        </div>
+
+        <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+          ${regions.map(r => `
+            <button onclick="setFoodFilter('${r}')" class="px-4 py-1.5 rounded-full text-xs font-medium transition border ${
+              foodFilter === r ? 'bg-indigoSnow-800 text-white border-indigoSnow-800' : 'bg-white text-slate-600 border-indigoSnow-100'
+            }">${r}</button>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${filtered.map(f => `
+            <article class="bg-white rounded-2xl p-4 shadow-sm border ${f.visited ? 'border-emerald-200 bg-emerald-50/20' : 'border-indigoSnow-100'} flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigoSnow-800 text-white">${f.region}</span>
+                    ${f.visited ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">已造訪</span>' : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${f.mapUrl ? `
+                      <a href="${f.mapUrl}" target="_blank" rel="noopener" class="text-xs text-hinoki-700 hover:text-hinoki-800 font-semibold px-2 py-1 rounded-lg bg-hinoki-50 border border-hinoki-200">
+                        <i class="fa-solid fa-map-location-dot mr-0.5"></i>地圖
+                      </a>
+                    ` : ''}
+                    <button onclick="toggleFoodVisited('${f.id}')" class="w-7 h-7 rounded-lg flex items-center justify-center transition ${
+                      f.visited ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400 hover:text-emerald-600'
+                    }" title="切換已造訪">
+                      <i class="fa-solid fa-check text-xs"></i>
+                    </button>
+                    <button onclick="openEditFoodModal('${f.id}')" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-400 hover:text-indigoSnow-800 flex items-center justify-center">
+                      <i class="fa-regular fa-pen-to-square text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+                <h3 class="font-bold text-sm mb-2 ${f.visited ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${f.name}</h3>
+                ${f.transit ? `<div class="mb-2 inline-flex items-start gap-1.5 text-[11px] text-sky-800 bg-sky-50 border border-sky-100 px-2 py-1 rounded-lg leading-snug"><i class="fa-solid fa-route text-sky-500 mt-0.5 shrink-0"></i><span>${f.transit}</span></div>` : ''}
+                <div class="space-y-1 text-xs text-slate-600">
+                  ${f.hours ? `<div><i class="fa-regular fa-clock w-4 text-slate-400"></i> ${f.hours}</div>` : ''}
+                  <div><i class="fa-solid fa-yen-sign w-4 text-slate-400"></i> ${f.price}</div>
+                  <div><i class="fa-solid fa-star w-4 text-hinoki-500"></i> <span class="text-indigoSnow-900 font-medium">${f.recommend}</span></div>
+                  <div class="text-[11px] text-slate-500"><i class="fa-regular fa-calendar-check w-4 text-indigoSnow-700"></i>${f.booking}</div>
+                  ${f.note ? `<div class="mt-2 p-2 rounded-xl bg-hinoki-50 text-[11px] text-hinoki-700 border border-hinoki-200/70"><i class="fa-regular fa-note-sticky mr-1"></i>${f.note}</div>` : ''}
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleFoodVisited(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (f) {
+        f.visited = !f.visited;
+        saveState();
+      }
+    }
+
+    function openAddFoodModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增美食收藏</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">地區</label>
+            <select id="fRegion" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="名古屋">名古屋</option>
+              <option value="高山">高山</option>
+              <option value="白川鄉">白川鄉</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">餐廳名稱</label>
+            <input id="fName" type="text" placeholder="輸入餐廳名稱" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">交通方式</label>
+            <input id="fTransit" type="text" placeholder="例如：地鐵榮站步行 5 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="fMapUrl" type="url" placeholder="貼上網址（留空自動產生搜尋連結）" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">營業時間</label>
+              <input id="fHours" type="text" placeholder="11:00–21:00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">價位區間</label>
+              <input id="fPrice" type="text" placeholder="¥1,500–¥3,000" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">推薦餐點</label>
+            <input id="fRec" type="text" placeholder="必點招牌菜" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">預約資訊 / 備註</label>
+            <input id="fBook" type="text" placeholder="現場排隊 / 建議預約" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewFood()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">新增</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewFood() {
+      const name = document.getElementById('fName').value.trim();
+      if (!name) return showToast('請輸入餐廳名稱', 'fa-circle-exclamation text-amber-400');
+      const region = document.getElementById('fRegion').value;
+      const rawMapUrl = document.getElementById('fMapUrl').value.trim();
+      appState.foods.unshift({
+        id: 'f-' + Date.now(),
+        region,
+        name,
+        transit: document.getElementById('fTransit').value.trim(),
+        hours: document.getElementById('fHours').value.trim(),
+        price: document.getElementById('fPrice').value.trim() || '¥1,000–¥3,000',
+        recommend: document.getElementById('fRec').value.trim() || '招牌料理',
+        booking: document.getElementById('fBook').value.trim() || '現場候位',
+        mapUrl: rawMapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + region)}`,
+        note: '',
+        visited: false,
+      });
+      closeModal();
+      saveState();
+      showToast('已新增至美食收藏');
+    }
+
+    function openEditFoodModal(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (!f) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯餐廳資訊</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">餐廳名稱</label>
+            <input id="efName" type="text" value="${f.name || ''}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">交通方式</label>
+            <input id="efTransit" type="text" value="${f.transit || ''}" placeholder="例如：地鐵榮站步行 5 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="efMapUrl" type="url" value="${f.mapUrl || ''}" placeholder="https://maps.google.com/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">營業時間</label>
+            <input id="efHours" type="text" value="${f.hours || ''}" placeholder="11:00–21:00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">自訂筆記（預約時間、心得等）</label>
+            <textarea id="efNote" rows="2" placeholder="例如：已預約 1/11 18:00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${f.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteFood('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditFood('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditFood(id) {
+      const f = appState.foods.find(x => x.id === id);
+      if (!f) return;
+      f.name = document.getElementById('efName').value.trim();
+      f.transit = document.getElementById('efTransit').value.trim();
+      f.mapUrl = document.getElementById('efMapUrl').value.trim();
+      f.hours = document.getElementById('efHours').value.trim();
+      f.note = document.getElementById('efNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新餐廳資訊');
+    }
+
+    function deleteFood(id) {
+      appState.foods = appState.foods.filter(x => x.id !== id);
+      closeModal();
+      saveState();
+      showToast('已移除餐廳');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 4: SHOPPING COLLECTION
+    // -------------------------------------------------------------------------
+    function renderShopping() {
+      const boughtCount = appState.shopping.filter(s => s.bought).length;
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-indigoSnow-900">購物收藏清單</h2>
+            <p class="text-xs text-slate-500">已購 ${boughtCount} / ${appState.shopping.length} 項</p>
+          </div>
+          <button onclick="openAddShoppingModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i>新增品項
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          ${appState.shopping.map(item => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${item.bought ? 'border-emerald-200 bg-emerald-50/30' : 'border-indigoSnow-100'} flex items-start gap-3">
+              <button onclick="toggleShoppingBought('${item.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+                item.bought ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-hinoki-500'
+              }">
+                ${item.bought ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm ${item.bought ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${item.name}</span>
+                  ${item.area ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-hinoki-50 text-hinoki-700 border border-hinoki-200">${item.area}</span>` : ''}
+                </div>
+                ${item.transit ? `<div class="mt-1.5 inline-flex items-start gap-1.5 text-[11px] text-sky-800 bg-sky-50 border border-sky-100 px-2 py-0.5 rounded-lg leading-snug"><i class="fa-solid fa-route text-sky-500 mt-0.5 shrink-0"></i><span>${item.transit}</span></div>` : ''}
+                <div class="text-xs text-slate-500 mt-1">${item.note || '無備註'}</div>
+                ${item.mapUrl ? `
+                  <div class="mt-2">
+                    <a href="${item.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-hinoki-700 bg-hinoki-50 hover:bg-hinoki-100 border border-hinoki-200 px-2.5 py-1 rounded-lg transition">
+                      <i class="fa-solid fa-map-location-dot"></i> 開啟 Google Maps
+                    </a>
+                  </div>
+                ` : ''}
+              </div>
+              <button onclick="openEditShoppingModal('${item.id}')" class="shrink-0 w-8 h-8 rounded-xl text-slate-400 hover:text-indigoSnow-800 hover:bg-indigoSnow-50 flex items-center justify-center">
+                <i class="fa-regular fa-pen-to-square text-sm"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleShoppingBought(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (item) {
+        item.bought = !item.bought;
+        saveState();
+      }
+    }
+
+    function openAddShoppingModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增購物項目</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">品牌或品項名稱</label>
+            <input id="sName" type="text" placeholder="例如：Uniqlo 發熱衣" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">地點提醒</label>
+            <input id="sArea" type="text" placeholder="例如：長島 Outlet / 榮商圈" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">交通方式</label>
+            <input id="sTransit" type="text" placeholder="例如：地鐵榮站步行 5 分" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="sMapUrl" type="url" placeholder="貼上網址（留空自動產生搜尋連結）" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">採買筆記</label>
+            <textarea id="sNote" rows="2" placeholder="尺寸、色號或預算備註" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewShopping()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">新增</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewShopping() {
+      const name = document.getElementById('sName').value.trim();
+      if (!name) return showToast('請輸入品項名稱', 'fa-circle-exclamation text-amber-400');
+      const area = document.getElementById('sArea').value.trim();
+      const rawMapUrl = document.getElementById('sMapUrl').value.trim();
+      appState.shopping.push({
+        id: 's-' + Date.now(),
+        name,
+        area,
+        transit: document.getElementById('sTransit').value.trim(),
+        mapUrl: rawMapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + area)}`,
+        note: document.getElementById('sNote').value.trim(),
+        bought: false,
+      });
+      closeModal();
+      saveState();
+      showToast('已新增購物清單');
+    }
+
+    function openEditShoppingModal(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (!item) return;
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">編輯購物項目</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">名稱</label>
+            <input id="esName" type="text" value="${item.name || ''}" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">交通方式</label>
+            <input id="esTransit" type="text" value="${item.transit || ''}" placeholder="例如：直達巴士至長島 Outlet" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Google Maps 連結（網址）</label>
+            <input id="esMapUrl" type="url" value="${item.mapUrl || ''}" placeholder="https://maps.google.com/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">筆記</label>
+            <textarea id="esNote" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">${item.note || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteShopping('${id}')" class="px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium">刪除</button>
+            <button onclick="saveEditShopping('${id}')" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditShopping(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (!item) return;
+      item.name = document.getElementById('esName').value.trim();
+      item.transit = document.getElementById('esTransit').value.trim();
+      item.mapUrl = document.getElementById('esMapUrl').value.trim();
+      item.note = document.getElementById('esNote').value.trim();
+      closeModal();
+      saveState();
+      showToast('已更新購物項目');
+    }
+
+    function deleteShopping(id) {
+      appState.shopping = appState.shopping.filter(s => s.id !== id);
+      closeModal();
+      saveState();
+      showToast('已移除品項');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 5: BUDGET & 18-ITEM CHECKLIST
+    // -------------------------------------------------------------------------
+    function setBudgetSubTab(sub) {
+      budgetSubTab = sub;
+      renderCurrentTab();
+    }
+
+    function renderBudgetAndChecklist() {
+      return `
+        <div class="bg-indigoSnow-100/80 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-4">
+          <button onclick="setBudgetSubTab('budget')" class="py-2 rounded-xl text-xs font-bold transition ${
+            budgetSubTab === 'budget' ? 'bg-white text-indigoSnow-900 shadow-sm' : 'text-slate-500'
+          }"><i class="fa-solid fa-coins mr-1.5 text-hinoki-500"></i>兩人預算＆記帳</button>
+          <button onclick="setBudgetSubTab('checklist')" class="py-2 rounded-xl text-xs font-bold transition ${
+            budgetSubTab === 'checklist' ? 'bg-white text-indigoSnow-900 shadow-sm' : 'text-slate-500'
+          }"><i class="fa-solid fa-list-check mr-1.5 text-hinoki-500"></i>18 項行前清單</button>
+        </div>
+
+        ${budgetSubTab === 'budget' ? renderBudgetView() : renderChecklistView()}
+      `;
+    }
+
+    function renderBudgetView() {
+      const rate = Number(appState.budget.rate) || 0.215;
+      const totalBudgetJpy = appState.budget.categories.reduce((sum, c) => sum + (Number(c.amountJpy) || 0), 0);
+      const totalBudgetTwd = Math.round(totalBudgetJpy * rate);
+
+      const totalSpentJpy = appState.budget.expenses.reduce((sum, e) => {
+        const amt = Number(e.amount) || 0;
+        return sum + (e.currency === 'JPY' ? amt : Math.round(amt / rate));
+      }, 0);
+      const totalSpentTwd = Math.round(totalSpentJpy * rate);
+
+      return `
+        <div class="winter-hero text-white rounded-3xl p-5 shadow-md mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-hinoki-200 font-medium">兩人合計預算總覽</span>
+            <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full text-[11px]">
+              <span>1 JPY =</span>
+              <input type="number" step="0.001" value="${rate}" onchange="updateRate(this.value)" class="w-14 bg-transparent text-hinoki-300 font-mono font-bold text-center border-b border-hinoki-400/50 focus:outline-none" />
+              <span>TWD</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div class="text-[11px] text-indigoSnow-200">兩人預算合計</div>
+              <div class="font-mono font-bold text-lg text-white">¥${totalBudgetJpy.toLocaleString()}</div>
+              <div class="text-xs text-hinoki-300">≈ NT$ ${totalBudgetTwd.toLocaleString()}</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div class="text-[11px] text-indigoSnow-200">實際已花費</div>
+              <div class="font-mono font-bold text-lg text-emerald-300">¥${totalSpentJpy.toLocaleString()}</div>
+              <div class="text-xs text-emerald-200">≈ NT$ ${totalSpentTwd.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-indigoSnow-200 flex justify-between pt-2 border-t border-white/10">
+            <span>每人平均預算：NT$ ${Math.round(totalBudgetTwd / 2).toLocaleString()}</span>
+            <span>每人已花費：NT$ ${Math.round(totalSpentTwd / 2).toLocaleString()}</span>
+          </div>
+        </div>
+
+        <section class="mb-5">
+          <h3 class="font-serif font-bold text-sm text-indigoSnow-900 mb-2.5">預算項目（點擊日圓金額即可修改）</h3>
+          <div class="bg-white rounded-2xl shadow-sm border border-indigoSnow-100 divide-y divide-slate-100">
+            ${appState.budget.categories.map(c => `
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-medium text-sm text-indigoSnow-900">${c.name}</div>
+                  <div class="text-[11px] text-slate-400">≈ NT$ ${Math.round((Number(c.amountJpy) || 0) * rate).toLocaleString()}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-xs text-slate-400 font-mono">¥</span>
+                  <input type="number" value="${c.amountJpy}" onchange="updateBudgetCategory('${c.id}', this.value)" class="w-24 text-right font-mono text-sm font-semibold text-indigoSnow-900 bg-indigoSnow-50 px-2 py-1 rounded-lg border border-indigoSnow-100 focus:outline-none focus:border-hinoki-500" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-serif font-bold text-sm text-indigoSnow-900">花費明細記帳本</h3>
+            <button onclick="openAddExpenseModal()" class="px-3 py-1.5 bg-hinoki-500 hover:bg-hinoki-600 text-white text-xs font-medium rounded-xl shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i>記一筆
+            </button>
+          </div>
+          <div class="space-y-2">
+            ${appState.budget.expenses.length === 0 ? '<div class="text-center text-xs text-slate-400 py-6 bg-white rounded-2xl border border-dashed border-slate-200">尚無記帳紀錄，點擊上方「記一筆」開始記錄</div>' : ''}
+            ${appState.budget.expenses.map(e => {
+              const twd = e.currency === 'TWD' ? Number(e.amount) : Math.round(Number(e.amount) * rate);
+              return `
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-indigoSnow-100 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="px-1.5 py-0.5 rounded bg-indigoSnow-50 text-indigoSnow-700 text-[10px] font-medium">${e.category}</span>
+                      <span class="text-[11px] text-slate-400 font-mono">${e.date}</span>
+                    </div>
+                    <div class="font-semibold text-sm text-indigoSnow-900 truncate">${e.title}</div>
+                    ${e.note ? `<div class="text-[11px] text-slate-400 truncate">${e.note}</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="text-right">
+                      <div class="font-mono font-bold text-sm text-indigoSnow-900">${e.currency === 'JPY' ? '¥' : 'NT$'}${Number(e.amount).toLocaleString()}</div>
+                      <div class="text-[10px] text-slate-400">≈ NT$ ${twd.toLocaleString()}</div>
+                    </div>
+                    <button onclick="deleteExpense('${e.id}')" class="w-7 h-7 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 flex items-center justify-center">
+                      <i class="fa-regular fa-trash-can text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function updateRate(val) {
+      const num = parseFloat(val);
+      if (num > 0) {
+        appState.budget.rate = num;
+        saveState();
+        showToast(`匯率已更新為 ${num}`);
+      }
+    }
+
+    function updateBudgetCategory(id, val) {
+      const cat = appState.budget.categories.find(c => c.id === id);
+      if (cat) {
+        cat.amountJpy = Math.max(0, parseInt(val, 10) || 0);
+        saveState();
+      }
+    }
+
+    function openAddExpenseModal() {
+      openModal(`
+        <h3 class="font-serif font-bold text-lg text-indigoSnow-900 mb-4">新增花費明細</h3>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">幣別</label>
+              <select id="exCurr" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                <option value="JPY">日圓 (JPY)</option>
+                <option value="TWD">新台幣 (TWD)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">分類</label>
+              <select id="exCat" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                <option value="餐飲">餐飲</option>
+                <option value="交通">交通</option>
+                <option value="購物">購物</option>
+                <option value="住宿">住宿</option>
+                <option value="門票雜費">門票雜費</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">項目名稱</label>
+            <input id="exTitle" type="text" placeholder="例如：味藏天國飛驒牛晚餐" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">金額</label>
+            <input id="exAmt" type="number" placeholder="輸入金額" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">備註（選填）</label>
+            <input id="exNote" type="text" placeholder="刷卡 / 現金" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-sm font-medium">取消</button>
+            <button onclick="saveNewExpense()" class="flex-1 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium">儲存</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewExpense() {
+      const title = document.getElementById('exTitle').value.trim();
+      const amount = parseFloat(document.getElementById('exAmt').value);
+      if (!title || !amount || amount <= 0) return showToast('請輸入項目名稱與有效金額', 'fa-circle-exclamation text-amber-400');
+      const today = new Date().toISOString().slice(0, 10);
+      appState.budget.expenses.unshift({
+        id: 'e-' + Date.now(),
+        date: today,
+        category: document.getElementById('exCat').value,
+        title,
+        amount,
+        currency: document.getElementById('exCurr').value,
+        note: document.getElementById('exNote').value.trim(),
+      });
+      closeModal();
+      saveState();
+      showToast('已新增記帳紀錄');
+    }
+
+    function deleteExpense(id) {
+      appState.budget.expenses = appState.budget.expenses.filter(e => e.id !== id);
+      saveState();
+      showToast('已刪除記帳紀錄');
+    }
+
+    function renderChecklistView() {
+      const total = appState.checklist.length;
+      const doneCount = appState.checklist.filter(c => c.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigoSnow-100 mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-serif font-bold text-sm text-indigoSnow-900">行前準備進度</span>
+            <span class="text-xs font-mono font-bold text-hinoki-600">${doneCount} / ${total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-indigoSnow-50 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigoSnow-800 to-hinoki-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <input id="newCheckInput" type="text" placeholder="新增自訂行前待辦事項..." class="flex-1 px-3.5 py-2.5 bg-white border border-indigoSnow-100 rounded-xl text-sm focus:outline-none focus:border-hinoki-500" />
+          <button onclick="addChecklistItem()" class="px-4 py-2.5 bg-indigoSnow-800 text-white rounded-xl text-sm font-medium shrink-0">新增</button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-indigoSnow-100 divide-y divide-slate-100 overflow-hidden">
+          ${appState.checklist.map(c => `
+            <div class="p-3.5 flex items-center justify-between gap-3 ${c.done ? 'bg-emerald-50/20' : ''}">
+              <button onclick="toggleChecklist('${c.id}')" class="flex items-center gap-3 flex-1 text-left min-w-0">
+                <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${
+                  c.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'
+                }">
+                  ${c.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                </div>
+                <span class="text-sm ${c.done ? 'line-through text-slate-400' : 'text-indigoSnow-900'}">${c.text}</span>
+              </button>
+              <button onclick="deleteChecklist('${c.id}')" class="w-7 h-7 rounded-lg text-slate-300 hover:text-rose-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleChecklist(id) {
+      const item = appState.checklist.find(c => c.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function addChecklistItem() {
+      const input = document.getElementById('newCheckInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.checklist.push({ id: 'c-' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      showToast('已新增待辦事項');
+    }
+
+    function deleteChecklist(id) {
+      appState.checklist = appState.checklist.filter(c => c.id !== id);
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('overview');
+      checkIncomingSyncHash();
+      if (getCloudUrl()) {
+        pullFromCloud(true);
+      } else {
+        setSyncStatus('local', '本機模式（未綁定雲端）');
+      }
+    });
+
+    // 切回分頁或重新打開手機瀏覽器時，自動向雲端拉取最新進度
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && getCloudUrl()) {
+        pullFromCloud(true);
+      }
+    });
+  </script>
+</body>
+</html>
